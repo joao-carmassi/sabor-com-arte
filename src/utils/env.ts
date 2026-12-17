@@ -8,6 +8,16 @@ export const getBasePath = () => {
   return env;
 };
 
+export const getCardapioPdfUrl = () => {
+  const env = import.meta.env.PUBLIC_CARDAPIO_PDF_URL;
+  if (!env) {
+    throw new Error(
+      'PUBLIC_CARDAPIO_PDF_URL is not defined in the environment variables',
+    );
+  }
+  return env;
+};
+
 export const getZapNumber = () => {
   const env = import.meta.env.PUBLIC_ZAP_NUMBER;
   if (!env) {

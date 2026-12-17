@@ -40,7 +40,7 @@ interface MobileNavigationMenuProps {
 
 // Texts and links come from src/conteudo/geral/menu-e-rodape.json (passed by the layout).
 interface NavbarContent {
-  links: { texto: string; link: string }[];
+  links: { texto: string; link: string; mostrarNoTopo: boolean }[];
   botaoCardapio: string;
   botaoPedido: string;
   zapLink: string;
@@ -54,7 +54,7 @@ const getCtaButtons = (c: NavbarContent) =>
 
 const getNavigation = (c: NavbarContent) =>
   c.links
-    .filter((l) => l.link !== '/cardapio')
+    .filter((l) => l.mostrarNoTopo && l.link !== '/cardapio')
     .map((l) => ({ title: l.texto, url: l.link }));
 
 const MOBILE_BREAKPOINT = 1024;

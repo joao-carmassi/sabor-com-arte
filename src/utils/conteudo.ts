@@ -1,4 +1,4 @@
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 
 // Single-file collections: fail the build with a clear message if the file is missing.
 const required = async <C extends 'empresa' | 'menuERodape' | 'inicio' | 'blog' | 'seo'>(
@@ -15,9 +15,6 @@ export const getMenuERodape = () => required('menuERodape', 'menu-e-rodape');
 export const getInicio = (arquivo: string) => required('inicio', arquivo);
 export const getBlog = (arquivo: string) => required('blog', arquivo);
 export const getSeo = (pagina: string) => required('seo', pagina);
-
-export const getCardapio = async () =>
-  (await getCollection('cardapio')).map((c) => ({ id: c.id, ...c.data })).sort((a, b) => a.ordem - b.ordem);
 
 export const formatarEndereco = (e: CollectionEntry<'empresa'>['data']['endereco']) =>
   `${e.rua} — ${e.bairro}, ${e.cidade}, ${e.estado}`;

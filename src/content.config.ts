@@ -6,42 +6,6 @@ import { z } from 'astro/zod';
 const texto = (campo: string) =>
   z.string({ error: `Preencha o campo "${campo}".` }).min(1, `O campo "${campo}" não pode ficar vazio.`);
 
-const preco = z
-  .string()
-  .regex(/^\+? ?R\$ ?\d{1,4}(\.\d{3})*,\d{2}$/, 'Escreva o preço assim: R$ 32,00');
-
-/** Uma categoria do cardápio por arquivo: src/conteudo/cardapio/<ordem>-<nome>.json */
-const cardapio = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/conteudo/cardapio' }),
-  schema: z.object({
-    /** nome da categoria, aparece como título da seção, ex.: 'Peixes' */
-    titulo: texto('titulo'),
-    /** posição da categoria na página (1 = primeira) */
-    ordem: z.number({ error: 'O campo "ordem" deve ser um número, ex.: 3' }),
-    /** linha pequena abaixo do título, ex.: 'Serve duas pessoas' (opcional) */
-    subtitulo: z.string().optional(),
-    /** nome da coluna do preço principal quando há dois tamanhos, ex.: 'Grande' (opcional) */
-    rotuloPreco: z.string().optional(),
-    /** nome da coluna do segundo preço, ex.: 'Média' (opcional) */
-    rotuloPrecoMedia: z.string().optional(),
-    /** avisos mostrados no fim da categoria, um por linha (opcional) */
-    observacoes: z.array(z.string()).default([]),
-    /** pratos ou bebidas da categoria */
-    itens: z.array(
-      z.object({
-        /** nome do prato, ex.: 'Truta Flambada' */
-        nome: texto('nome'),
-        /** ingredientes ou acompanhamentos (opcional) */
-        descricao: z.string().optional(),
-        /** preço, ex.: 'R$ 180,00' (opcional quando a categoria tem preço único) */
-        preco: preco.optional(),
-        /** segundo preço, só para quem tem dois tamanhos, ex.: pizza média 'R$ 64,00' */
-        precoMedia: preco.optional(),
-      }),
-    ),
-  }),
-});
-
 /** Dados do restaurante usados em várias páginas: src/conteudo/geral/empresa.json */
 const empresa = defineCollection({
   loader: glob({ pattern: 'empresa.json', base: './src/conteudo/geral' }),
@@ -110,7 +74,14 @@ const menuERodape = defineCollection({
   loader: glob({ pattern: 'menu-e-rodape.json', base: './src/conteudo/geral' }),
   schema: z.object({
     /** links do menu e do rodapé */
-    links: z.array(z.object({ texto: texto('texto'), link: texto('link') })),
+    links: z.array(
+      z.object({
+        texto: texto('texto'),
+        link: texto('link'),
+        /** false = o link aparece só no rodapé, não no menu do topo */
+        mostrarNoTopo: z.boolean().default(true),
+      }),
+    ),
     /** texto do botão que leva ao cardápio */
     botaoCardapio: texto('botaoCardapio'),
     /** texto do botão que abre o WhatsApp */
@@ -193,4 +164,4 @@ const seo = defineCollection({
   }),
 });
 
-export const collections = { cardapio, empresa, menuERodape, inicio, blog, seo };
+export const collections = { empresa, menuERodape, inicio, blog, seo };
