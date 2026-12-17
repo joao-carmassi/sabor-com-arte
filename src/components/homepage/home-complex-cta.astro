@@ -1,0 +1,60 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import imgBase1 from '@/assets/comida/300.jpg';
+import imgBase2 from '@/assets/comida/317.jpg';
+import imgBase3 from '@/assets/comida/306.jpg';
+import getPictureImage from '@/utils/get-picture-image';
+import getZapLink from '@/utils/get-zap-link';
+import { Picture } from '../ui/picture';
+import { getInicio } from '@/utils/conteudo';
+import { getIcone } from '@/utils/icones';
+
+const [img1, img2, img3] = await Promise.all(
+  [imgBase1, imgBase2, imgBase3].map((src) => getPictureImage({ src, width: 813, height: 577 })),
+);
+const eventos = (await getInicio('eventos')).itens ?? [];
+const zapLink = getZapLink('Olá! Gostaria de consultar a disponibilidade do espaço para um evento no Sabor com Arte.');
+---
+
+<section class='dark bg-background py-12 md:py-24 text-foreground'>
+  <div class='container'>
+    <div class='grid lg:grid-cols-2 gap-6 items-center justify-between'>
+      <div class='flex flex-col gap-6'>
+        <h2 class='font-bold text-4xl xl:text-5xl max-w-5xl'>
+          <span class='block font-medium'>Seu evento especial</span>
+          merece o cenário perfeito.
+        </h2>
+        <p class='text-lg md:text-xl lg:text-2xl max-w-2xl font-normal'>
+          O Sabor com Arte realiza eventos privados em um cenário único na Serra da Mantiqueira — casamentos,
+          aniversários, bodas e celebrações inesquecíveis com cardápio exclusivo e vista para a Pedra do Baú.
+        </p>
+        <ul class='grid max-w-145 grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2'>
+          {
+            eventos.map((item) => {
+              const Icone = getIcone(item.icone);
+              return (
+                <li class='flex items-center gap-3'>
+                  <Icone className='size-5 stroke-white' />
+                  <div class='text-sm text-white'>{item.texto}</div>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <div>
+          <a href={zapLink} target='_blank' rel='noopener noreferrer' class={cn(buttonVariants({ size: 'lg' }), 'w-full md:w-fit')}>
+            Consultar disponibilidade pelo WhatsApp
+            <ArrowRight />
+          </a>
+        </div>
+      </div>
+      <div class='hidden lg:grid grid-cols-2 gap-3'>
+        <Picture src={img1} alt='Espaço de eventos do Restaurante Sabor com Arte' className='h-fit w-full aspect-auto object-cover object-center' />
+        <Picture src={img2} alt='Espaço de eventos do Restaurante Sabor com Arte' className='h-fit w-full aspect-auto object-cover object-center' />
+        <Picture src={img3} alt='Espaço de eventos do Restaurante Sabor com Arte' className='h-full w-full col-span-2 aspect-video object-cover object-center' />
+      </div>
+    </div>
+  </div>
+</section>

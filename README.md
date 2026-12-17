@@ -8,7 +8,7 @@ Restaurant in São Bento do Sapucaí, SP, known for flambéed trout, weekend buf
 
 ## Features
 
-- Browse the full menu, embedded as a PDF on the Cardápio page
+- Browse the full menu with prices on the Cardápio page, generated from editable JSON files
 - Order through WhatsApp with one-tap links from the navbar and the hero
 - Read the blog with local dining guides and restaurant tips (MDX posts)
 - Find the restaurant on an embedded Google Maps map, plus a FAQ section
@@ -35,8 +35,7 @@ Restaurant in São Bento do Sapucaí, SP, known for flambéed trout, weekend buf
 git clone https://github.com/joao-carmassi/sabor-com-arte.git
 cd sabor-com-arte
 npm install
-cp .env.example .env
-# Fill in the variables in .env (see Configuration), then:
+# .env.local is committed with the production values; edit it if needed, then:
 npm run dev
 ```
 
@@ -51,12 +50,13 @@ npm run preview
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set these variables. The site throws at build or render time if any of them is empty.
+`.env.local` holds these variables (see `.env.example` for the list). The site throws at build time if any of them is empty, except `PUBLIC_EMAIL` (the e-mail card is hidden when it is empty).
+
+Site content (menu, FAQ, testimonials, address, opening hours, social links, page SEO) lives in `src/conteudo/` and is validated by `src/content.config.ts`, so it can be edited in Stacki.
 
 | Variable | Purpose |
 | :--- | :--- |
 | `PUBLIC_BASE_PATH` | Public site URL, used for canonical links, sitemap and structured data |
-| `PUBLIC_CARDAPIO_PDF_URL` | URL of the menu PDF embedded on the Cardápio page |
 | `PUBLIC_ZAP_NUMBER` | WhatsApp number used by the order links (country code and area code, digits only) |
 | `PUBLIC_PHONE_NUMBER` | Phone number shown on the site |
 | `PUBLIC_EMAIL` | Contact email shown on the site |

@@ -1,0 +1,67 @@
+---
+import { getPUBLIC_EMAIL, getPhoneNumber } from '@/utils/env';
+import getZapLink from '@/utils/get-zap-link';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { parsePhoneNumber } from 'libphonenumber-js';
+import { formatarEndereco, getEmpresa } from '@/utils/conteudo';
+
+const empresa = await getEmpresa();
+const phone = getPhoneNumber();
+const email = getPUBLIC_EMAIL();
+const horarios = empresa.horarios
+  .map((h) => `${h.dias}: ${h.abre.replace(':00', 'h')}–${h.fecha.replace(':00', 'h')}`)
+  .join(' · ');
+const card = 'rounded-xl bg-muted/50 p-8 inset-shadow-sm';
+---
+
+<section class='py-12 md:py-24'>
+  <div class='container'>
+    <div class='mx-auto'>
+      <div class='mb-8 md:mb-14'>
+        <h2 class='mb-6 font-bold text-4xl xl:text-5xl max-w-5xl'>Como nos Encontrar</h2>
+        <p class='text-lg font-normal text-muted-foreground md:text-xl'>
+          Estamos no Km 5 da Rodovia Benedito Gomes de Souza, no Bairro do Paiol Grande, São Bento do Sapucaí (SP) — a
+          5 km do centro, com estacionamento privativo.
+        </p>
+      </div>
+      <div class:list={['grid gap-6 md:grid-cols-2', !email && 'lg:grid-cols-3']}>
+        {
+          email && (
+            <div class={card}>
+              <Mail className='mb-4 size-5 text-muted-foreground' />
+              <p class='mb-1 font-medium'>E-mail</p>
+              <p class='mb-4 text-sm text-muted-foreground'>Respondemos em até 24 horas.</p>
+              <a href={`mailto:${email}`} class='hover:underline break-all'>{email}</a>
+            </div>
+          )
+        }
+        <div class={card}>
+          <MapPin className='mb-4 size-5 text-muted-foreground' />
+          <p class='mb-1 font-medium'>Endereço</p>
+          <p class='mb-4 text-sm text-muted-foreground'>{formatarEndereco(empresa.endereco)}</p>
+          <a href={empresa.linkGoogleMaps} class='hover:underline' target='_blank' rel='noopener noreferrer'>Ver no Google Maps</a>
+        </div>
+        <div class={card}>
+          <Phone className='mb-4 size-5 text-muted-foreground' />
+          <p class='mb-1 font-medium'>Telefone / WhatsApp</p>
+          <p class='mb-4 text-sm text-muted-foreground'>{horarios}</p>
+          <a href={`tel:${phone}`} class='hover:underline'>{parsePhoneNumber(phone, 'BR').formatNational()}</a>
+        </div>
+        <div class={card}>
+          <MessageCircle className='mb-4 size-5 text-muted-foreground' />
+          <p class='mb-1 font-medium'>WhatsApp</p>
+          <p class='mb-4 text-sm text-muted-foreground'>Clique para fazer seu pedido ou tirar dúvidas pelo WhatsApp.</p>
+          <a href={getZapLink(empresa.mensagemPadraoWhatsapp)} class='hover:underline' target='_blank' rel='noopener noreferrer'>Abrir WhatsApp</a>
+        </div>
+        <iframe
+          class:list={['rounded-xl inset-shadow-sm md:col-span-2 w-full', !email && 'lg:col-span-3']}
+          src={empresa.mapaIncorporado}
+          width='600'
+          height='450'
+          loading='lazy'
+          referrerpolicy='no-referrer-when-downgrade'
+          title={`Mapa de localização do ${empresa.nome} no Google Maps`}></iframe>
+      </div>
+    </div>
+  </div>
+</section>

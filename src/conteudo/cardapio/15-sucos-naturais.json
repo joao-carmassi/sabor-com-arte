@@ -1,0 +1,66 @@
+{
+  "titulo": "Sucos Naturais",
+  "ordem": 15,
+  "subtitulo": "Copo de 400 ml",
+  "observacoes": [
+    "Todos os sucos são adoçados."
+  ],
+  "itens": [
+    {
+      "nome": "Abacaxi",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Abacaxi com Hortelã",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Abacaxi com Limão",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Amora",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Frutas Vermelhas",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Limão",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Limonada Suíça (com leite condensado)",
+      "preco": "R$ 14,00"
+    },
+    {
+      "nome": "Maracujá",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Melancia",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Morango",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Uva",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Sucos para Viagem 500 ml",
+      "preco": "R$ 14,00"
+    },
+    {
+      "nome": "Adicional de Leite Condensado",
+      "preco": "+ R$ 4,00"
+    },
+    {
+      "nome": "Adicional de Leite",
+      "preco": "+ R$ 4,00"
+    }
+  ]
+}

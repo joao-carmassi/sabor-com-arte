@@ -1,0 +1,16 @@
+{
+  "titulo": "Panquecas Doces",
+  "ordem": 13,
+  "itens": [
+    {
+      "nome": "Banana",
+      "descricao": "Banana, leite condensado, chocolate forneado, canela e duas bolas de sorvete.",
+      "preco": "R$ 40,00"
+    },
+    {
+      "nome": "Chocolate",
+      "descricao": "Chocolate ao leite, leite condensado, cereja e duas bolas de sorvete.",
+      "preco": "R$ 40,00"
+    }
+  ]
+}

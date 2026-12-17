@@ -1,0 +1,27 @@
+{
+  "titulo": "Fondue",
+  "ordem": 7,
+  "subtitulo": "Serve duas pessoas",
+  "itens": [
+    {
+      "nome": "Fondue de Queijo e Carne",
+      "descricao": "Acompanha filé mignon, carne suína, frango, linguiça, legumes e pão artesanal.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Fondue de Queijo Vegetariano",
+      "descricao": "Acompanha legumes e pão artesanal.",
+      "preco": "R$ 120,00"
+    },
+    {
+      "nome": "Fondue de Chocolate",
+      "descricao": "Acompanha frutas da estação e marshmallow.",
+      "preco": "R$ 120,00"
+    },
+    {
+      "nome": "Sequência de Fondue",
+      "descricao": "Inclui fondue de queijo (servido com pão artesanal e legumes selecionados), fondue de carnes (filé mignon, carne suína, frango e linguiça) e fondue de chocolate (chocolate nobre acompanhado de frutas da estação).",
+      "preco": "R$ 250,00"
+    }
+  ]
+}

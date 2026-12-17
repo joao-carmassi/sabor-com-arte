@@ -1,0 +1,66 @@
+---
+import { FaFacebook, FaGoogle, FaInstagram, FaTripadvisor } from 'react-icons/fa';
+import fotoBase from '@/assets/logo.png';
+import { buttonVariants } from './ui/button';
+import { Picture } from './ui/picture';
+import getPictureImage from '@/utils/get-picture-image';
+import getZapLink from '@/utils/get-zap-link';
+import { getEmpresa, getMenuERodape } from '@/utils/conteudo';
+import { cn } from '@/lib/utils';
+
+const icones = { Google: FaGoogle, Instagram: FaInstagram, Facebook: FaFacebook, Tripadvisor: FaTripadvisor };
+
+const [empresa, menu, fotoLogo] = await Promise.all([
+  getEmpresa(),
+  getMenuERodape(),
+  getPictureImage({ src: fotoBase, width: 80, height: 80 }),
+]);
+const links = [
+  ...menu.links,
+  { texto: menu.botaoPedido, link: getZapLink(empresa.mensagemPadraoWhatsapp) },
+];
+---
+
+<section class='dark bg-card py-4'>
+  <div class='container mx-auto'>
+    <footer>
+      <div class='flex flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-between'>
+        <a href='/' class='inline-flex shrink-0'>
+          <Picture src={fotoLogo} alt={`Logo do ${empresa.nome}`} className='size-20' />
+        </a>
+        <nav
+          aria-label='Rodapé'
+          class='flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:flex-1 lg:justify-center'
+        >
+          {
+            links.map((l) => (
+              <a href={l.link} class={cn(buttonVariants({ variant: 'link', size: 'sm' }), 'text-muted-foreground')}>
+                {l.texto}
+              </a>
+            ))
+          }
+        </nav>
+        <ul class='flex items-center gap-1.5' aria-label='Redes sociais'>
+          {
+            empresa.redesSociais.map((rede) => {
+              const Icone = icones[rede.nome];
+              return (
+                <li class='text-muted-foreground'>
+                  <a
+                    class={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'rounded-full')}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    href={rede.link}
+                    aria-label={rede.nome}
+                  >
+                    <Icone />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </footer>
+  </div>
+</section>

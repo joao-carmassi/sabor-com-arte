@@ -1,0 +1,77 @@
+---
+import { buttonVariants } from '@/components/ui/button';
+import getZapLink from '@/utils/get-zap-link';
+import img1 from '@/assets/comida/236.jpg';
+import img2 from '@/assets/comida/373.jpeg';
+import img3 from '@/assets/comida/67.jpg';
+import img4 from '@/assets/comida/68.jpg';
+import { Picture } from '../ui/picture';
+import getPictureImage from '@/utils/get-picture-image';
+import { getEmpresa } from '@/utils/conteudo';
+import { cn } from '@/lib/utils';
+
+const [image1, image2, image3, image4] = await Promise.all(
+  [img1, img2, img3, img4].map((src) => getPictureImage({ src, width: 708, height: 400 })),
+);
+const zapLink = getZapLink((await getEmpresa()).mensagemPadraoWhatsapp);
+const imgClass = 'aspect-video h-full w-full object-cover rounded-lg border';
+const pClass = 'max-w-2xl text-lg font-normal text-muted-foreground md:text-xl text-justify md:text-left';
+---
+
+<section>
+  <div class='mt-10 grid lg:grid-cols-2 gap-6 py-12 md:py-24 container mx-auto'>
+    <div class='flex flex-col gap-6'>
+      <div class='flex-1 space-y-6 text-lg md:space-y-6'>
+        <h2 class='font-bold text-4xl xl:text-5xl max-w-5xl'>
+          Um Destino Gastronômico no Coração da Serra da Mantiqueira
+        </h2>
+        <div class='space-y-6 text-muted-foreground'>
+          <p class={pClass}>
+            O Restaurante Sabor com Arte está localizado no Km 5 da Rodovia Benedito Gomes de Souza, no Bairro do
+            Paiol Grande — a poucos metros da Cachoeira dos Amores e com vista privilegiada para a Pedra do Baú,
+            cartão-postal de São Bento do Sapucaí.
+          </p>
+          <p class={pClass}>
+            Fundado com a missão de celebrar os sabores da região serrana, nosso restaurante é reconhecido pela
+            especialidade em truta, pela lareira aconchegante e pelo atendimento caloroso que faz cada visita
+            parecer um retorno para casa.
+          </p>
+        </div>
+      </div>
+      <div class='flex flex-col gap-6'>
+        <Picture src={image1} alt='Prato servido no Restaurante Sabor com Arte' className={imgClass} />
+        <Picture src={image2} alt='Prato servido no Restaurante Sabor com Arte' className={imgClass} />
+      </div>
+    </div>
+    <div class='flex flex-col-reverse lg:flex-col gap-6'>
+      <div class='flex flex-col gap-6'>
+        <Picture src={image3} alt='Prato servido no Restaurante Sabor com Arte' className={imgClass} />
+        <Picture src={image4} alt='Prato servido no Restaurante Sabor com Arte' className={imgClass} />
+      </div>
+      <div class='flex-1 space-y-6 text-lg md:space-y-6'>
+        <div class='space-y-6 text-muted-foreground'>
+          <p class={pClass}>
+            Fazemos parte de um complexo que inclui a Pousada Riacho Doce e o Paiol das Artes — sua hospedagem e
+            suas lembranças em um só lugar.
+          </p>
+          <p class={pClass}>
+            Nossa cozinha é comandada com dedicação e respeito à tradição serrana. É o cuidado com cada receita, o
+            tempero apurado e o respeito aos ingredientes frescos que os clientes reconhecem desde a primeira
+            garfada.
+          </p>
+          <p class={pClass}>
+            Aos fins de semana, o buffet livre reúne famílias inteiras em torno de uma mesa farta: saladas frescas,
+            trutas preparadas de diferentes formas, acompanhamentos da roça e as sobremesas da casa — doce de leite,
+            doce de abóbora, doce de cidra, doce de abacaxi, goiabada cremosa e o tradicional doce de banana. Um
+            verdadeiro festim na serra.
+          </p>
+          <div>
+            <a target='_blank' rel='noopener noreferrer' href={zapLink} class={cn(buttonVariants({ size: 'lg' }), 'w-full md:w-fit')}>
+              Pedir pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

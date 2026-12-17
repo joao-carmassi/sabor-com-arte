@@ -1,0 +1,30 @@
+{
+  "titulo": "Cervejas Long Neck",
+  "ordem": 19,
+  "itens": [
+    {
+      "nome": "Corona",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Eisenbahn",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Heineken",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Heineken Zero",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Malzbier",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Stella Artois",
+      "preco": "R$ 12,00"
+    }
+  ]
+}

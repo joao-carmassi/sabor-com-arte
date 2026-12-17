@@ -1,0 +1,14 @@
+{
+  "titulo": "Cervejas Artesanais",
+  "ordem": 20,
+  "itens": [
+    {
+      "nome": "Bauzera",
+      "preco": "R$ 34,00"
+    },
+    {
+      "nome": "Patagônia (long neck)",
+      "preco": "R$ 12,00"
+    }
+  ]
+}

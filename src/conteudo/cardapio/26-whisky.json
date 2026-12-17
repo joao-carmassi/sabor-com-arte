@@ -1,0 +1,19 @@
+{
+  "titulo": "Whisky",
+  "ordem": 26,
+  "subtitulo": "Dose",
+  "itens": [
+    {
+      "nome": "Red Label",
+      "preco": "R$ 26,00"
+    },
+    {
+      "nome": "Black Label",
+      "preco": "R$ 35,00"
+    },
+    {
+      "nome": "Jack Daniel's",
+      "preco": "R$ 32,00"
+    }
+  ]
+}

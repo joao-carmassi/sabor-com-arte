@@ -1,0 +1,32 @@
+{
+  "titulo": "Pizzas Doces",
+  "ordem": 10,
+  "rotuloPreco": "Grande",
+  "rotuloPrecoMedia": "Média",
+  "itens": [
+    {
+      "nome": "Banana com Canela",
+      "descricao": "Leite condensado, muçarela, banana caramelizada com açúcar e canela e chocolate forneado.",
+      "preco": "R$ 68,00",
+      "precoMedia": "R$ 64,00"
+    },
+    {
+      "nome": "Morango com Chocolate",
+      "descricao": "Leite condensado, creme de chocolate e morango.",
+      "preco": "R$ 68,00",
+      "precoMedia": "R$ 64,00"
+    },
+    {
+      "nome": "Romeu e Julieta",
+      "descricao": "Leite condensado, muçarela e goiabada cremosa.",
+      "preco": "R$ 68,00",
+      "precoMedia": "R$ 64,00"
+    },
+    {
+      "nome": "Uva Verde com Chocolate",
+      "descricao": "Leite condensado, creme de chocolate e uva verde.",
+      "preco": "R$ 68,00",
+      "precoMedia": "R$ 64,00"
+    }
+  ]
+}

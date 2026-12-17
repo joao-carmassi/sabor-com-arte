@@ -1,0 +1,44 @@
+{
+  "perguntas": [
+    {
+      "pergunta": "Qual o horário de funcionamento do restaurante?",
+      "resposta": "De segunda a quinta, das 11h às 17h. Sexta, sábado e domingo, das 11h às 23h. Feriados seguem o horário do fim de semana."
+    },
+    {
+      "pergunta": "Quando é o buffet livre?",
+      "resposta": "O buffet à vontade é servido nos sábados, domingos e feriados, das 12h às 16h. Inclui saladas, proteínas (com truta em destaque), acompanhamentos e sobremesas da casa: doce de leite, doce de abóbora, doce de cidra, doce de abacaxi, goiabada cremosa e o tradicional doce de banana. A Truta Flambada é servida somente à la carte."
+    },
+    {
+      "pergunta": "Vocês aceitam reserva de mesa?",
+      "resposta": "Não trabalhamos com reserva de mesa. O atendimento é por ordem de chegada, tanto no à la carte quanto no buffet, inclusive em feriados. A única exceção são grupos grandes e eventos com planejamento especial, que precisam de pré-reserva: entre em contato pelo WhatsApp (12) 99671-7118."
+    },
+    {
+      "pergunta": "Vocês fazem delivery para pousadas e chalés?",
+      "resposta": "Sim! Fazemos delivery para hospedagens próximas, incluindo os chalés da Pousada Riacho Doce. Peça pelo WhatsApp: (12) 99671-7118."
+    },
+    {
+      "pergunta": "Como chegar ao Restaurante Sabor com Arte?",
+      "resposta": "Estamos no Km 5 da Rodovia Benedito Gomes de Souza, no Bairro do Paiol Grande, em São Bento do Sapucaí (SP). A 5 km do centro da cidade, com estacionamento privativo."
+    },
+    {
+      "pergunta": "O restaurante é pet friendly?",
+      "resposta": "Sim! Aceitamos animais de estimação em nossas áreas externas. Traga seu pet para curtir a serra conosco."
+    },
+    {
+      "pergunta": "Quais formas de pagamento são aceitas?",
+      "resposta": "Aceitamos cartões de débito e crédito das principais bandeiras, Pix e dinheiro. Consulte-nos sobre condições especiais."
+    },
+    {
+      "pergunta": "Tem estacionamento?",
+      "resposta": "Sim, temos estacionamento privativo gratuito para nossos clientes."
+    },
+    {
+      "pergunta": "O restaurante tem Wi-Fi?",
+      "resposta": "Sim, oferecemos Wi-Fi gratuito para nossos clientes em todos os ambientes."
+    },
+    {
+      "pergunta": "Vocês têm opções para quem não come peixe?",
+      "resposta": "Com certeza! Nosso cardápio conta com mais de 34 opções à la carte, incluindo carnes, aves, pizzas, panquecas, batatas recheadas e porções para todos os gostos."
+    }
+  ]
+}

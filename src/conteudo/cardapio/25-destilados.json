@@ -1,0 +1,23 @@
+{
+  "titulo": "Destilados",
+  "ordem": 25,
+  "subtitulo": "Dose",
+  "itens": [
+    {
+      "nome": "Bacardi",
+      "preco": "R$ 10,00"
+    },
+    {
+      "nome": "Vodka Smirnoff",
+      "preco": "R$ 12,00"
+    },
+    {
+      "nome": "Tequila José Cuervo",
+      "preco": "R$ 20,00"
+    },
+    {
+      "nome": "Campari",
+      "preco": "R$ 12,00"
+    }
+  ]
+}

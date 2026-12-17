@@ -1,0 +1,36 @@
+{
+  "itens": [
+    {
+      "icone": "coracao",
+      "texto": "Casamentos e cerimônias ao ar livre"
+    },
+    {
+      "icone": "bolo",
+      "texto": "Aniversários e comemorações em família"
+    },
+    {
+      "icone": "joia",
+      "texto": "Bodas de prata, ouro e diamante"
+    },
+    {
+      "icone": "aperto-de-maos",
+      "texto": "Renovação de votos"
+    },
+    {
+      "icone": "pessoas",
+      "texto": "Confraternizações e eventos corporativos"
+    },
+    {
+      "icone": "brilho",
+      "texto": "Celebrações especiais com cardápio exclusivo"
+    },
+    {
+      "icone": "local",
+      "texto": "Espaço com vista para a Pedra do Baú"
+    },
+    {
+      "icone": "calendario",
+      "texto": "Pré-reserva para grupos e eventos — entre em contato"
+    }
+  ]
+}

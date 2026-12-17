@@ -4,17 +4,60 @@ import '@/styles/global.css';
 import getPictureImage from '@/utils/get-picture-image';
 import { SEO, type Props as SEOProps } from 'astro-seo';
 import logoBase from '@/assets/logo.png';
-import Footer from '@/components/footer';
+import Footer from '@/components/footer.astro';
 import { Font } from 'astro:assets';
+import { getBasePath } from '@/utils/env';
+import { getEmpresa, getMenuERodape, getSeo } from '@/utils/conteudo';
+import getZapLink from '@/utils/get-zap-link';
 
-interface Props extends SEOProps {
-  title: string;
-  description?: string;
+interface Props extends Partial<SEOProps> {
+  /** id of a file in src/conteudo/seo/ — fixed pages read their SEO from there */
+  pagina?: string;
   navbar?: boolean;
   footer?: boolean;
 }
 
-const { navbar = true, footer = true, ...props } = Astro.props as Props;
+const { navbar = true, footer = true, pagina, ...extraProps } = Astro.props as Props;
+
+let props: SEOProps = extraProps;
+if (pagina) {
+  const seo = await getSeo(pagina);
+  const empresa = await getEmpresa();
+  const url = seo.caminho === '/' ? getBasePath() : `${getBasePath()}${seo.caminho}`;
+  const image = `${getBasePath()}/og-image.jpg`;
+  props = {
+    title: seo.titulo,
+    description: seo.descricao,
+    canonical: url,
+    openGraph: {
+      basic: { title: seo.tituloRedesSociais ?? seo.titulo, type: 'website', image, url },
+      optional: {
+        description: seo.descricaoRedesSociais ?? seo.descricao,
+        siteName: empresa.nome,
+        locale: 'pt_BR',
+      },
+      image: { alt: seo.textoAlternativoDaImagem },
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seo.tituloRedesSociais ?? seo.titulo,
+      description: seo.descricaoRedesSociais ?? seo.descricao,
+      image,
+      imageAlt: seo.textoAlternativoDaImagem,
+    },
+    extend: {
+      meta: [
+        ...(seo.palavrasChave ? [{ name: 'keywords', content: seo.palavrasChave }] : []),
+        ...(seo.robots ? [{ name: 'robots', content: seo.robots }] : []),
+      ],
+    },
+    ...extraProps,
+  };
+}
+
+const menu = await getMenuERodape();
+const empresa = await getEmpresa();
+const zapLink = getZapLink(empresa.mensagemPadraoWhatsapp);
 
 const logo = await getPictureImage({
   src: logoBase,
@@ -43,7 +86,18 @@ const logo = await getPictureImage({
     <slot name='head' />
   </head>
   <body>
-    {navbar && <Navbar logo={logo} client:visible />}
+    {
+      navbar && (
+        <Navbar
+          logo={logo}
+          links={menu.links}
+          botaoCardapio={menu.botaoCardapio}
+          botaoPedido={menu.botaoPedido}
+          zapLink={zapLink}
+          client:visible
+        />
+      )
+    }
     <slot />
     {footer && <Footer />}
   </body>

@@ -8,16 +8,6 @@ export const getBasePath = () => {
   return env;
 };
 
-export const getCardapioPdfUrl = () => {
-  const env = import.meta.env.PUBLIC_CARDAPIO_PDF_URL;
-  if (!env) {
-    throw new Error(
-      'PUBLIC_CARDAPIO_PDF_URL is not defined in the environment variables',
-    );
-  }
-  return env;
-};
-
 export const getZapNumber = () => {
   const env = import.meta.env.PUBLIC_ZAP_NUMBER;
   if (!env) {
@@ -38,10 +28,5 @@ export const getPhoneNumber = () => {
   return env;
 };
 
-export const getPUBLIC_EMAIL = () => {
-  const env = import.meta.env.PUBLIC_EMAIL;
-  if (!env) {
-    throw new Error('PUBLIC_EMAIL is not defined in the environment variables');
-  }
-  return env;
-};
+// Optional: the contact section hides the e-mail card when it is empty.
+export const getPUBLIC_EMAIL = () => import.meta.env.PUBLIC_EMAIL ?? '';

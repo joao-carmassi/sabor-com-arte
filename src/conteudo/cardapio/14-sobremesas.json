@@ -1,0 +1,29 @@
+{
+  "titulo": "Sobremesas",
+  "ordem": 14,
+  "observacoes": [
+    "Consulte os sabores de sorvete disponíveis."
+  ],
+  "itens": [
+    {
+      "nome": "Petit Gateau (com 2 bolas de sorvete)",
+      "preco": "R$ 32,00"
+    },
+    {
+      "nome": "Banana Flambada (com 2 bolas de sorvete)",
+      "preco": "R$ 30,00"
+    },
+    {
+      "nome": "Panqueca de Chocolate (com 2 bolas de sorvete)",
+      "preco": "R$ 40,00"
+    },
+    {
+      "nome": "Sorvete na Taça Pequena (com 2 bolas de sorvete)",
+      "preco": "R$ 22,00"
+    },
+    {
+      "nome": "Sorvete na Taça Grande (com 3 bolas de sorvete)",
+      "preco": "R$ 30,00"
+    }
+  ]
+}

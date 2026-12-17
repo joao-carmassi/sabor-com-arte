@@ -1,76 +1,39 @@
 ---
 import Layout from '@/layouts/layout.astro';
-import { getBasePath, getCardapioPdfUrl } from '@/utils/env';
+import { badgeVariants } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { getBasePath } from '@/utils/env';
+import { getCardapio, getEmpresa } from '@/utils/conteudo';
+import getZapLink from '@/utils/get-zap-link';
 import serialize from 'serialize-javascript';
 import type { WithContext, Menu, BreadcrumbList } from 'schema-dts';
+
+const [categorias, empresa] = await Promise.all([getCardapio(), getEmpresa()]);
+// Anchor of each category: file name without the order prefix, e.g. '01-peixes' -> 'peixes'
+const ancora = (id: string) => id.replace(/^\d+-/, '');
+const valor = (preco: string) => preco.replace(/[^\d,]/g, '').replace(',', '.');
 
 const cardapioSchema: WithContext<Menu> = {
   '@context': 'https://schema.org',
   '@type': 'Menu',
-  name: 'Cardápio do Restaurante Sabor com Arte',
-  description:
-    'Explore nosso cardápio completo, repleto de pratos deliciosos e autênticos. Descubra as especialidades da casa, incluindo a famosa Truta Flambada, além de opções variadas para todos os gostos. Venha saborear o melhor da gastronomia regional em um ambiente acolhedor e com vista para a Pedra do Baú.',
+  name: `Cardápio do ${empresa.nome}`,
   url: `${getBasePath()}/cardapio`,
-  hasMenuSection: [
-    {
+  inLanguage: 'pt-BR',
+  hasMenuSection: categorias
+    .filter((c) => c.itens.length > 0)
+    .map((c) => ({
       '@type': 'MenuSection',
-      name: 'Entradas',
-      hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Salada de Folhas Verdes',
-          description: 'Mix de folhas verdes frescas com molho vinagrete.',
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Farofa de Pinhão',
-          description:
-            'Acompanhamento clássico da serra: pinhão cozido e picado, tostado na manteiga com alho e cebola.',
-        },
-      ],
-    },
-    {
-      '@type': 'MenuSection',
-      name: 'Pratos Principais',
-      hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Truta Flambada',
-          description:
-            'Nossa especialidade! Truta fresca flambada no conhaque na sua mesa. Servida somente à la carte.',
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Truta Recheada com Queijo',
-          description:
-            'Truta fresca da Serra da Mantiqueira recheada com queijo, acompanhada de farofa de pinhão.',
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Truta Grelhada',
-          description:
-            'Truta fresca grelhada, servida com acompanhamentos da roça.',
-        },
-      ],
-    },
-    {
-      '@type': 'MenuSection',
-      name: 'Sobremesas',
-      hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Banana Flambada',
-          description: 'Banana flambada servida quente com sorvete.',
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Petit Gateau',
-          description:
-            'Bolo de chocolate com interior cremoso, servido quente com sorvete.',
-        },
-      ],
-    },
-  ],
+      name: c.titulo,
+      hasMenuItem: c.itens.map((item) => ({
+        '@type': 'MenuItem',
+        name: item.nome,
+        ...(item.descricao && { description: item.descricao }),
+        ...(item.preco &&
+          !item.preco.startsWith('+') && {
+            offers: { '@type': 'Offer', price: valor(item.preco), priceCurrency: 'BRL' },
+          }),
+      })),
+    })),
 };
 
 const breadcrumbSchema: WithContext<BreadcrumbList> = {
@@ -78,64 +41,86 @@ const breadcrumbSchema: WithContext<BreadcrumbList> = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Início', item: getBasePath() },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Cardápio',
-      item: `${getBasePath()}/cardapio`,
-    },
+    { '@type': 'ListItem', position: 2, name: 'Cardápio', item: `${getBasePath()}/cardapio` },
   ],
 };
 ---
 
-<Layout
-  title='Cardápio - Restaurante Sabor com Arte'
-  description='Explore nosso cardápio completo, repleto de pratos deliciosos e autênticos. Descubra as especialidades da casa, incluindo a famosa Truta Flambada, além de opções variadas para todos os gostos. Venha saborear o melhor da gastronomia regional em um ambiente acolhedor e com vista para a Pedra do Baú.'
-  canonical={`${getBasePath()}/cardapio`}
-  openGraph={{
-    basic: {
-      title: 'Cardápio - Restaurante Sabor com Arte',
-      type: 'website',
-      image: `${getBasePath()}/og-image.jpg`,
-      url: `${getBasePath()}/cardapio`,
-    },
-    optional: {
-      description:
-        'Explore nosso cardápio completo, repleto de pratos deliciosos e autênticos. Descubra as especialidades da casa, incluindo a famosa Truta Flambada, além de opções variadas para todos os gostos. Venha saborear o melhor da gastronomia regional em um ambiente acolhedor e com vista para a Pedra do Baú.',
-      siteName: 'Restaurante Sabor com Arte',
-      locale: 'pt_BR',
-    },
-    image: {
-      alt: 'Prato de Truta Flambada do Restaurante Sabor com Arte, com vista para a Pedra do Baú em São Bento do Sapucaí',
-    },
-  }}
-  twitter={{
-    card: 'summary_large_image',
-    title: 'Cardápio - Restaurante Sabor com Arte',
-    description:
-      'Explore nosso cardápio completo, repleto de pratos deliciosos e autênticos. Descubra as especialidades da casa, incluindo a famosa Truta Flambada, além de opções variadas para todos os gostos. Venha saborear o melhor da gastronomia regional em um ambiente acolhedor e com vista para a Pedra do Baú.',
-    image: `${getBasePath()}/og-image.jpg`,
-    imageAlt:
-      'Prato de Truta Flambada do Restaurante Sabor com Arte, com vista para a Pedra do Baú em São Bento do Sapucaí',
-  }}
-  footer={false}
->
-  <script
-    is:inline
-    type='application/ld+json'
-    set:html={serialize(cardapioSchema)}
-    slot='head'
-  />
-  <script
-    is:inline
-    type='application/ld+json'
-    set:html={serialize(breadcrumbSchema)}
-    slot='head'
-  />
-  <main>
-    <iframe
-      src={getCardapioPdfUrl()}
-      class='w-full min-h-svh'
-      title='Cardápio do Restaurante Sabor com Arte'></iframe>
+<Layout pagina='cardapio'>
+  <script is:inline type='application/ld+json' set:html={serialize(cardapioSchema)} slot='head' />
+  <script is:inline type='application/ld+json' set:html={serialize(breadcrumbSchema)} slot='head' />
+  <main class='pb-12 md:pb-24'>
+    <section class='container pt-8 md:pt-12 text-center flex flex-col items-center gap-6'>
+      <span class={badgeVariants()}>Menu especial</span>
+      <h1 class='font-bold text-4xl xl:text-6xl max-w-5xl'>Cardápio</h1>
+      <p class='max-w-2xl text-lg text-muted-foreground md:text-xl'>
+        Trutas da Serra da Mantiqueira, cortes nobres, pizzas, fondue e muito mais. A Truta Flambada é a
+        especialidade da casa, servida somente à la carte.
+      </p>
+      <a
+        href={getZapLink(empresa.mensagemPadraoWhatsapp)}
+        target='_blank'
+        rel='noopener noreferrer'
+        class={buttonVariants({ size: 'lg' })}
+      >
+        Pedir pelo WhatsApp
+      </a>
+    </section>
+
+    <nav
+      aria-label='Categorias do cardápio'
+      class='sticky top-15 z-10 mt-8 md:mt-12 border-y bg-background/95 backdrop-blur'
+    >
+      <ul class='container flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]'>
+        {
+          categorias.map((c) => (
+            <li class='shrink-0'>
+              <a href={`#${ancora(c.id)}`} class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+                {c.titulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class='container mt-8 md:mt-12 grid gap-x-12 gap-y-12 lg:grid-cols-2'>
+      {
+        categorias.map((c) => (
+          <section id={ancora(c.id)} class='scroll-mt-32'>
+            <div class='mb-4 border-b pb-3'>
+              <h2 class='font-serif font-bold text-3xl'>{c.titulo}</h2>
+              {c.subtitulo && <p class='mt-1 text-sm uppercase tracking-wide text-muted-foreground'>{c.subtitulo}</p>}
+            </div>
+            {c.rotuloPreco && (
+              <div class='mb-2 flex justify-end gap-2 text-xs font-semibold uppercase text-muted-foreground'>
+                <span class='min-w-20 text-right'>{c.rotuloPreco}</span>
+                {c.rotuloPrecoMedia && <span class='min-w-20 text-right'>{c.rotuloPrecoMedia}</span>}
+              </div>
+            )}
+            <ul class='flex flex-col gap-4'>
+              {c.itens.map((item) => (
+                <li>
+                  <div class='flex items-baseline gap-2'>
+                    <h3 class='font-sans text-base font-semibold'>{item.nome}</h3>
+                    <span aria-hidden='true' class='min-w-4 flex-1 border-b border-dotted border-muted-foreground/40' />
+                    {item.preco && <span class='min-w-20 shrink-0 whitespace-nowrap text-right font-semibold tabular-nums'>{item.preco}</span>}
+                    {item.precoMedia && <span class='min-w-20 shrink-0 whitespace-nowrap text-right font-semibold tabular-nums'>{item.precoMedia}</span>}
+                  </div>
+                  {item.descricao && <p class='mt-1 text-sm text-muted-foreground'>{item.descricao}</p>}
+                </li>
+              ))}
+            </ul>
+            {c.observacoes.length > 0 && (
+              <div class='mt-4 flex flex-col gap-1 text-sm italic text-muted-foreground'>
+                {c.observacoes.map((o) => (
+                  <p>{o}</p>
+                ))}
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </div>
   </main>
 </Layout>

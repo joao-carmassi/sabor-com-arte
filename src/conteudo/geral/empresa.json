@@ -1,0 +1,61 @@
+{
+  "nome": "Restaurante Sabor com Arte",
+  "descricaoCurta": "Restaurante especializado em Truta Flambada em São Bento do Sapucaí, SP. Vista para a Pedra do Baú, lareira aconchegante, buffet livre aos fins de semana e mais de 34 pratos à la carte.",
+  "mensagemPadraoWhatsapp": "Olá! Gostaria de fazer um pedido para o Restaurante Sabor com Arte.",
+  "endereco": {
+    "rua": "Rodovia Benedito Gomes de Souza, Km 5",
+    "bairro": "Bairro do Paiol Grande",
+    "cidade": "São Bento do Sapucaí",
+    "estado": "SP",
+    "cep": "12490-000"
+  },
+  "linkGoogleMaps": "https://maps.app.goo.gl/J6hfLqUz8uAwz3Ub9",
+  "mapaIncorporado": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.425967023618!2d-45.68430658846036!3d-22.6751814793329!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc7b8ed83941cb%3A0xcecc4bf87026eb86!2sRestaurante%20Sabor%20com%20Arte!5e0!3m2!1spt-BR!2sbr!4v1780775667959!5m2!1spt-BR!2sbr",
+  "latitude": -22.675175,
+  "longitude": -45.68203,
+  "horarios": [
+    {
+      "dias": "Seg. a qui.",
+      "diasEmIngles": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "abre": "11:00",
+      "fecha": "17:00"
+    },
+    {
+      "dias": "Sex., sáb. e dom.",
+      "diasEmIngles": [
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "abre": "11:00",
+      "fecha": "23:00"
+    }
+  ],
+  "avaliacao": {
+    "nota": "4.3",
+    "totalDeAvaliacoes": "511"
+  },
+  "redesSociais": [
+    {
+      "nome": "Google",
+      "link": "https://share.google/3qCnZPcr4JxDTmdmR"
+    },
+    {
+      "nome": "Instagram",
+      "link": "https://www.instagram.com/saborcomarte_restaurante/"
+    },
+    {
+      "nome": "Facebook",
+      "link": "https://web.facebook.com/saborcomarte1/?locale=pt_BR"
+    },
+    {
+      "nome": "Tripadvisor",
+      "link": "https://www.tripadvisor.com.br/Restaurant_Review-g2535594-d3908792"
+    }
+  ]
+}

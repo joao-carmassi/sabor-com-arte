@@ -1,0 +1,96 @@
+---
+import { badgeVariants } from '@/components/ui/badge';
+import imgBase1 from '@/assets/comida/381.jpeg';
+import imgBase2 from '@/assets/comida/357.jpg';
+import imgBase3 from '@/assets/comida/380.jpg';
+import imgBase4 from '@/assets/comida/46.jpg';
+import getPictureImage from '@/utils/get-picture-image';
+import { Picture } from '../ui/picture';
+import getZapLink from '@/utils/get-zap-link';
+import { getEmpresa } from '@/utils/conteudo';
+import { cn } from '@/lib/utils';
+
+const [img1, img2, img3, img4] = await Promise.all(
+  [imgBase1, imgBase2, imgBase3, imgBase4].map((src) => getPictureImage({ src, width: 800, height: 800 })),
+);
+const zapLink = getZapLink((await getEmpresa()).mensagemPadraoWhatsapp);
+const imgClass = 'border aspect-square size-full rounded-2xl object-cover';
+const card = 'flex flex-col justify-between gap-20 rounded-2xl p-12 md:gap-32 inset-shadow-sm';
+---
+
+<section class='py-12 md:py-24'>
+  <div class='container'>
+    <div class='flex flex-col items-center gap-6 text-center'>
+      <span class={cn(badgeVariants(), 'rounded-full')}>Cardápio</span>
+      <h2 class='text-center font-bold text-4xl xl:text-5xl max-w-5xl'>
+        Do Buffet à la Carte até a Pizza no Forno: Tem Para Todo Gosto
+      </h2>
+      <p class='max-w-2xl text-center text-lg font-normal text-muted-foreground md:text-xl'>
+        Mais de 35 opções à la carte com a truta como destaque. Uma cozinha que respeita os sabores da Serra da
+        Mantiqueira.
+      </p>
+    </div>
+    <div class='mt-8 md:mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4'>
+      <Picture
+        src={img1}
+        alt='Trutas frescas da Serra da Mantiqueira, preparadas de diversas formas: flambada, recheada com queijo, grelhada e ao molho.'
+        className={cn(imgClass, 'md:order-1 xl:order-1')}
+      />
+      <div class={cn(card, 'bg-muted/50 md:order-2 xl:order-2')}>
+        <h3 class='text-2xl font-bold tracking-tight'>Trutas — A Especialidade da Casa</h3>
+        <div>
+          <p class='mb-8 font-normal text-muted-foreground'>
+            7 preparos exclusivos com truta fresca da Serra da Mantiqueira — recheada com queijo, grelhada, ao molho
+            e no buffet. A Truta Flambada é servida somente à la carte. O prato que faz todo mundo voltar.
+          </p>
+          <a href='/cardapio#peixes' class='text-sm underline'>Ver os pratos de truta</a>
+        </div>
+      </div>
+      <Picture
+        src={img2}
+        alt='Prato de truta do Restaurante Sabor com Arte'
+        className={cn(imgClass, 'md:order-4 xl:order-3')}
+      />
+      <div class={cn(card, 'bg-linear-to-br from-secondary/50 to-secondary/15 md:order-3 xl:order-4')}>
+        <h3 class='text-2xl font-bold tracking-tight text-foreground'>Carnes, Pizzas e Panquecas</h3>
+        <div>
+          <p class='mb-8 font-normal text-muted-foreground'>
+            Mais de 18 sabores de pizza, panquecas doces e salgadas, cortes selecionados de carne e porções
+            generosas. Tem para todo gosto e toda a família.
+          </p>
+          <a href='/cardapio' class='text-sm underline'>Ver cardápio completo</a>
+        </div>
+      </div>
+      <Picture
+        src={img3}
+        alt='Prato do Restaurante Sabor com Arte'
+        className={cn(imgClass, 'md:order-5 xl:order-6')}
+      />
+      <div class={cn(card, 'bg-linear-to-br from-secondary/50 to-secondary/15 md:order-6 xl:order-5')}>
+        <h3 class='text-2xl font-bold tracking-tight'>Bebidas & Vinhos</h3>
+        <div>
+          <p class='mb-8 font-normal text-muted-foreground'>
+            Vinhos selecionados, cervejas artesanais, caipirinhas e sucos naturais da roça. A bebida certa para cada
+            momento da sua refeição na serra.
+          </p>
+          <a href='/cardapio#sucos-naturais' class='text-sm underline'>Ver as bebidas</a>
+        </div>
+      </div>
+      <Picture
+        src={img4}
+        alt='Sobremesas do Sabor com Arte: Petit Gateau, Fondue, Banana Flambada com sorvete e Panqueca de chocolate.'
+        className={cn(imgClass, 'md:order-8')}
+      />
+      <div class={cn(card, 'bg-muted/50 md:order-7')}>
+        <h3 class='text-2xl font-bold tracking-tight'>Sobremesas do Sabor com Arte</h3>
+        <div>
+          <p class='mb-8 font-normal text-muted-foreground'>
+            Petit Gateau, Fondue, Banana Flambada com sorvete, Panqueca de chocolate e Pizzas doces. O final
+            irresistível para fechar a sua refeição na Serra da Mantiqueira com chave de ouro.
+          </p>
+          <a target='_blank' rel='noopener noreferrer' href={zapLink} class='text-sm underline'>Pedir pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

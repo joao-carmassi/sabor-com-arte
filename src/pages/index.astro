@@ -1,145 +1,83 @@
 ---
-import { HomeComplexCta } from '@/components/homepage/home-complex-cta';
-import { HomeContact } from '@/components/homepage/home-contact';
+import HomeComplexCta from '@/components/homepage/home-complex-cta.astro';
+import HomeContact from '@/components/homepage/home-contact.astro';
 import { HomeFaq } from '@/components/homepage/home-faq';
 import { HomeTrustStrip } from '@/components/homepage/home-trust-strip';
-import { MenuCategories } from '@/components/homepage/menu-categories';
-import { TroutSpecialties } from '@/components/homepage/trout-specialties';
-import { CustomerTestimonials } from '@/components/homepage/customer-testimonials';
-import Layout from '@/layouts/layout.astro';
-import { getBasePath } from '@/utils/env';
-import serialize from 'serialize-javascript';
+import MenuCategories from '@/components/homepage/menu-categories.astro';
+import TroutSpecialties from '@/components/homepage/trout-specialties.astro';
+import CustomerTestimonials from '@/components/homepage/customer-testimonials.astro';
+import HomeAbout from '@/components/homepage/home-about.astro';
 import HomeHero from '@/components/homepage/home-hero';
-import { HomeAbout } from '@/components/homepage/home-about';
+import Layout from '@/layouts/layout.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { getBasePath, getPhoneNumber } from '@/utils/env';
+import { getEmpresa, getInicio } from '@/utils/conteudo';
+import getZapLink from '@/utils/get-zap-link';
+import serialize from 'serialize-javascript';
 import img1 from '@/assets/comida/17.jpg';
 import img2 from '@/assets/comida/382.jpeg';
 import img3 from '@/assets/comida/7.jpg';
 import img4 from '@/assets/comida/57.jpg';
 import img5 from '@/assets/comida/108.jpg';
 import getPictureImage from '@/utils/get-picture-image';
-import type {
-  WithContext,
-  Restaurant,
-  FAQPage,
-  BreadcrumbList,
-} from 'schema-dts';
+import type { WithContext, Restaurant, FAQPage, BreadcrumbList } from 'schema-dts';
+
+const [empresa, destaques, faq] = await Promise.all([
+  getEmpresa(),
+  getInicio('destaques'),
+  getInicio('perguntas-frequentes'),
+]);
+const perguntas = faq.perguntas ?? [];
 
 const restaurantSchema: WithContext<Restaurant> = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
-  name: 'Restaurante Sabor com Arte',
-  description:
-    'Restaurante especializado em Truta Flambada em São Bento do Sapucaí, SP. Vista para a Pedra do Baú, lareira aconchegante, buffet livre aos fins de semana e mais de 34 pratos à la carte.',
+  name: empresa.nome,
+  description: empresa.descricaoCurta,
   url: getBasePath(),
-  telephone: '+55-12-99671-7118',
+  telephone: getPhoneNumber(),
   address: {
     '@type': 'PostalAddress',
-    streetAddress:
-      'Rodovia Benedito Gomes de Souza, Km 5, Bairro do Paiol Grande',
-    addressLocality: 'São Bento do Sapucaí',
-    addressRegion: 'SP',
-    postalCode: '12490-000',
+    streetAddress: `${empresa.endereco.rua}, ${empresa.endereco.bairro}`,
+    addressLocality: empresa.endereco.cidade,
+    addressRegion: empresa.endereco.estado,
+    postalCode: empresa.endereco.cep,
     addressCountry: 'BR',
   },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: -22.675175,
-    longitude: -45.68203,
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-      opens: '11:00',
-      closes: '17:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Friday', 'Saturday', 'Sunday'],
-      opens: '11:00',
-      closes: '23:00',
-    },
-  ],
-  servesCuisine: [
-    'Brasileira',
-    'Gastronomia Regional',
-    'Frutos do Mar',
-    'Peixes',
-  ],
+  geo: { '@type': 'GeoCoordinates', latitude: empresa.latitude, longitude: empresa.longitude },
+  openingHoursSpecification: empresa.horarios.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.diasEmIngles,
+    opens: h.abre,
+    closes: h.fecha,
+  })),
+  servesCuisine: ['Brasileira', 'Gastronomia Regional', 'Frutos do Mar', 'Peixes'],
   hasMenu: `${getBasePath()}/cardapio`,
   priceRange: '$$',
   acceptsReservations: 'False',
   aggregateRating: {
     '@type': 'AggregateRating',
-    ratingValue: '4.3',
-    reviewCount: '511',
+    ratingValue: empresa.avaliacao.nota,
+    reviewCount: empresa.avaliacao.totalDeAvaliacoes,
     bestRating: '5',
   },
-  sameAs: [
-    'https://www.tripadvisor.com.br/Restaurant_Review-g2535594-d3908792',
-    'https://www.facebook.com/saborcomarterestaurante',
-    'https://www.instagram.com/saborcomarte1',
-  ],
+  sameAs: empresa.redesSociais.filter((r) => r.nome !== 'Google').map((r) => r.link),
 };
 
 const faqSchema: WithContext<FAQPage> = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Qual o horário de funcionamento do restaurante?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'De segunda a quinta, das 11h às 17h. Sexta, sábado e domingo, das 11h às 23h. Feriados seguem o horário do fim de semana.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Quando é o buffet livre?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'O buffet à vontade é servido nos sábados, domingos e feriados, das 12h às 16h. Inclui saladas, proteínas (com truta em destaque), acompanhamentos e sobremesas da casa: doce de leite, doce de abóbora, doce de cidra, doce de abacaxi, goiabada cremosa e o tradicional doce de banana. A Truta Flambada é servida somente à la carte.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Vocês aceitam reserva de mesa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Não trabalhamos com reserva de mesa. O atendimento é por ordem de chegada, tanto no à la carte quanto no buffet, inclusive em feriados. A única exceção são grupos grandes e eventos com planejamento especial, que precisam de pré-reserva: entre em contato pelo WhatsApp (12) 99671-7118.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Fazem delivery para pousadas e chalés?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Sim! Fazemos delivery para hospedagens próximas, incluindo os chalés da Pousada Riacho Doce. Peça pelo WhatsApp: (12) 99671-7118.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Como chegar ao Restaurante Sabor com Arte?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Estamos no Km 5 da Rodovia Benedito Gomes de Souza, no Bairro do Paiol Grande, em São Bento do Sapucaí (SP). A 5 km do centro da cidade, com estacionamento privativo.',
-      },
-    },
-  ],
+  mainEntity: perguntas.map((p) => ({
+    '@type': 'Question',
+    name: p.pergunta,
+    acceptedAnswer: { '@type': 'Answer', text: p.resposta },
+  })),
 };
 
 const breadcrumbSchema: WithContext<BreadcrumbList> = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Início',
-      item: getBasePath(),
-    },
-  ],
+  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: getBasePath() }],
 };
 
 const homepageImages = await Promise.all([
@@ -149,69 +87,53 @@ const homepageImages = await Promise.all([
   getPictureImage({ src: img4, width: 354, height: 265 }),
   getPictureImage({ src: img5, width: 354, height: 265 }),
 ]);
+const fotoDoRestaurante = 'Prato servido no Restaurante Sabor com Arte';
 ---
 
-<Layout
-  title='Restaurante Sabor com Arte | Truta Flambada em São Bento do Sapucaí'
-  description='Restaurante especializado em Truta Flambada em São Bento do Sapucaí, SP. Vista para a Pedra do Baú, lareira aconchegante, buffet livre aos fins de semana. ⭐ 4,3/5 no Tripadvisor · +511 avaliações.'
-  canonical={getBasePath()}
-  openGraph={{
-    basic: {
-      title:
-        'Restaurante Sabor com Arte | Truta Flambada em São Bento do Sapucaí',
-      type: 'website',
-      image: `${getBasePath()}/og-image.jpg`,
-      url: getBasePath(),
-    },
-    optional: {
-      description:
-        'Especialidade em Truta Flambada, vista para a Pedra do Baú e lareira aconchegante. Buffet livre aos fins de semana. Conheça o restaurante mais querido de São Bento do Sapucaí.',
-      siteName: 'Restaurante Sabor com Arte',
-      locale: 'pt_BR',
-    },
-    image: {
-      alt: 'Deck externo do Restaurante Sabor com Arte com vista para a Pedra do Baú em São Bento do Sapucaí',
-    },
-  }}
-  twitter={{
-    card: 'summary_large_image',
-    title:
-      'Restaurante Sabor com Arte | Truta Flambada em São Bento do Sapucaí',
-    description:
-      'Especialidade em Truta Flambada em São Bento do Sapucaí. ⭐ 4,3/5 no Tripadvisor.',
-    image: `${getBasePath()}/og-image.jpg`,
-    imageAlt:
-      'Deck externo do Restaurante Sabor com Arte com vista para a Pedra do Baú',
-  }}
->
-  <!-- JSON-LD Schema -->
-  <script
-    is:inline
-    type='application/ld+json'
-    set:html={serialize(restaurantSchema)}
-    slot='head'
-  />
-  <script
-    is:inline
-    type='application/ld+json'
-    set:html={serialize(faqSchema)}
-    slot='head'
-  />
-  <script
-    is:inline
-    type='application/ld+json'
-    set:html={serialize(breadcrumbSchema)}
-    slot='head'
-  />
+<Layout pagina='inicio'>
+  <script is:inline type='application/ld+json' set:html={serialize(restaurantSchema)} slot='head' />
+  <script is:inline type='application/ld+json' set:html={serialize(faqSchema)} slot='head' />
+  <script is:inline type='application/ld+json' set:html={serialize(breadcrumbSchema)} slot='head' />
   <main>
-    <HomeHero images={homepageImages} client:load />
-    <HomeTrustStrip client:load />
+    <HomeHero
+      images={homepageImages}
+      alts={[fotoDoRestaurante, fotoDoRestaurante, fotoDoRestaurante, fotoDoRestaurante, fotoDoRestaurante]}
+      client:load
+    >
+      <h1
+        class='leading-none tracking-tighter md:text-[7vw] lg:text-8xl text-4xl font-bold text-foreground md:text-5xl max-w-8xl mx-auto gsap-hero opacity-0'
+      >
+        A Melhor Truta de <span
+          class='bg-linear-to-tr font-light from-gray-600 to-gray-400 bg-clip-text text-transparent'
+          >São Bento do Sapucaí</span
+        > — Na Frente da Pedra do Baú
+      </h1>
+      <p class='mt-6 text-lg text-muted-foreground md:text-xl max-w-4xl mx-auto gsap-hero opacity-0'>
+        Buffet livre nos fins de semana e a famosa Truta Flambada, servida somente à la carte. A 5 km do centro, com
+        vista para o cartão-postal da Serra da Mantiqueira.
+      </p>
+      <div class='mt-6 md:mt-8 flex justify-center gap-2'>
+        <a class={`${buttonVariants({ variant: 'outline', size: 'lg' })} gsap-hero opacity-0 transition-colors`} href='/cardapio'>
+          Ver cardápio
+        </a>
+        <a
+          class={`${buttonVariants({ size: 'lg' })} px-6 gsap-hero opacity-0 transition-colors`}
+          href={getZapLink(empresa.mensagemPadraoWhatsapp)}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          Pedir pelo WhatsApp
+        </a>
+      </div>
+    </HomeHero>
+    <HomeTrustStrip itens={destaques.itens ?? []} client:load />
     <HomeAbout />
     <TroutSpecialties />
     <MenuCategories />
     <CustomerTestimonials />
-    <!-- <RestaurantDifferentials client:visible /> -->
-    <HomeFaq client:visible />
+    <HomeFaq perguntas={perguntas} client:visible>
+      <h2 class='mb-8 md:mb-14 font-bold text-4xl xl:text-5xl max-w-5xl'>Perguntas Frequentes</h2>
+    </HomeFaq>
     <HomeComplexCta />
     <HomeContact />
   </main>

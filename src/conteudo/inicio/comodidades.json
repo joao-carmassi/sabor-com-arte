@@ -1,0 +1,40 @@
+{
+  "itens": [
+    {
+      "icone": "carro",
+      "titulo": "Estacionamento Gratuito",
+      "descricao": "Estacionamento privativo e gratuito para toda a família, sem preocupação",
+      "mensagemWhatsapp": "Tenho interesse em saber mais sobre o estacionamento gratuito."
+    },
+    {
+      "icone": "wifi",
+      "titulo": "Wi-Fi Gratuito",
+      "descricao": "Internet gratuita para compartilhar cada momento e nos marcar nas redes",
+      "mensagemWhatsapp": "Tenho interesse em saber mais sobre o Wi-Fi gratuito."
+    },
+    {
+      "icone": "pet",
+      "titulo": "Pet Friendly",
+      "descricao": "Seu melhor amigo é bem-vindo. Traga seu pet e aproveitem juntos",
+      "mensagemWhatsapp": "Tenho interesse em saber mais sobre o Pet Friendly."
+    },
+    {
+      "icone": "entrega",
+      "titulo": "Delivery para Pousadas",
+      "descricao": "Entregamos na sua hospedagem. Peça pelo WhatsApp sem sair do chalé",
+      "mensagemWhatsapp": "Tenho interesse em saber mais sobre o delivery para pousadas."
+    },
+    {
+      "icone": "cartao",
+      "titulo": "Aceita Cartões",
+      "descricao": "Visa, Mastercard, Amex e débito. Sem preocupação com troco",
+      "mensagemWhatsapp": "Tenho interesse em saber mais sobre o pagamento com cartões."
+    },
+    {
+      "icone": "pousada",
+      "titulo": "Pousada Integrada",
+      "descricao": "A Pousada Riacho Doce fica ao lado. Hospede-se e aproveite ao máximo",
+      "mensagemWhatsapp": "Tenho interesse em saber mais sobre a Pousada Riacho Doce."
+    }
+  ]
+}

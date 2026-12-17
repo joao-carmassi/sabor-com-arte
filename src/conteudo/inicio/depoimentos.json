@@ -1,0 +1,52 @@
+{
+  "depoimentos": [
+    {
+      "nome": "Thaís Soliani",
+      "origem": "Santo André, SP",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar7.jpg",
+      "texto": "Comida saborosa e ambiente encantador. As mesas externas têm uma vista incrível para a Pedra do Baú — ótimo para casais. Atendimento atencioso e pratos de truta deliciosos."
+    },
+    {
+      "nome": "Gustavo Kenji",
+      "origem": "Casal",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar3.jpg",
+      "texto": "Surpreendente: truta recheada com farofa crocante e caipirinha excelente. Vista para a serra com parapentes ao fundo — experiência memorável, voltaremos com certeza."
+    },
+    {
+      "nome": "Lucas D.",
+      "origem": "São Bento do Sapucaí, SP",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar12.jpg",
+      "texto": "Ótimo para família: palmito e pratos com peixe muito saborosos. Espaço agradável e bom custo-benefício, destaque para a vista panorâmica."
+    },
+    {
+      "nome": "Isabela O.",
+      "origem": "Família",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar15.jpg",
+      "texto": "Buffet variado com saladas, peixes e carnes — o salmão é divino. Ambiente aconchegante, ideal para reunir a família com uma vista linda."
+    },
+    {
+      "nome": "Davi Eichman",
+      "origem": "São Paulo, SP",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar18.jpg",
+      "texto": "Comida ótima e preço justo. Tilápia empanada e flambada sensacional — porção bem servida e atendimento cordial. Recomendo para quem busca sabor caseiro."
+    },
+    {
+      "nome": "Viviane Priscila",
+      "origem": "Casal",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar25.jpg",
+      "texto": "Comida magnífica! Pratos simples e perfeitos — voltarei sempre. Atendimento atencioso e ambiente acolhedor com ótima relação custo-benefício."
+    },
+    {
+      "nome": "Débora F.",
+      "origem": "Frequentadora",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar8.jpg",
+      "texto": "Lugar lindo, atendimento excepcional e comida maravilhosa — sempre que vamos a São Bento paramos aqui. Recomendo pela vista e qualidade."
+    },
+    {
+      "nome": "Marcio P.",
+      "origem": "Casal",
+      "foto": "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar12.jpg",
+      "texto": "Maravilhoso! Comida honesta e bem feita — equipe de parabéns. Ambiente agradável com estacionamento e vista para a serra."
+    }
+  ]
+}

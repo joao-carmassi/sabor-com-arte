@@ -1,0 +1,14 @@
+{
+  "links": [
+    {
+      "texto": "Cardápio",
+      "link": "/cardapio"
+    },
+    {
+      "texto": "Blog",
+      "link": "/blog"
+    }
+  ],
+  "botaoCardapio": "Cardápio",
+  "botaoPedido": "Faça seu pedido"
+}

@@ -20,7 +20,6 @@ import {
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import type { OptimizedPicture } from '@/utils/get-picture-image';
 import { Picture } from './ui/picture';
-import getZapLink from '@/utils/get-zap-link';
 
 interface MenuItem {
   title: string;
@@ -39,43 +38,31 @@ interface MobileNavigationMenuProps {
   open: boolean;
 }
 
-const CTA_BUTTONS = [
-  {
-    title: 'Cardapio',
-    url: '/cardapio',
-    variant: 'outline',
-    target: '',
-  },
-  {
-    title: 'Faca seu pedido',
-    url: getZapLink(
-      'Olá! Gostaria de fazer um pedido para o Restaurante Sabor com Arte.',
-    ),
-    variant: 'default',
-    target: '_blank',
-  },
-] as const;
+// Texts and links come from src/conteudo/geral/menu-e-rodape.json (passed by the layout).
+interface NavbarContent {
+  links: { texto: string; link: string }[];
+  botaoCardapio: string;
+  botaoPedido: string;
+  zapLink: string;
+}
 
-const NAVIGATION_GROUPS = [
-  {
-    title: 'Blog',
-    url: '/blog',
-  },
-  // {
-  //   title: 'Riacho Doce',
-  //   url: '/pousada-riacho-doce',
-  // },
-  // {
-  //   title: 'Paiol das Artes',
-  //   url: '/artesanato-paiol-das-artes',
-  // },
-] as { title: string; url: string }[];
+const getCtaButtons = (c: NavbarContent) =>
+  [
+    { title: c.botaoCardapio, url: '/cardapio', variant: 'outline', target: '' },
+    { title: c.botaoPedido, url: c.zapLink, variant: 'default', target: '_blank' },
+  ] as const;
 
-const DESKTOP_NAVIGATION = [...NAVIGATION_GROUPS];
+const getNavigation = (c: NavbarContent) =>
+  c.links
+    .filter((l) => l.link !== '/cardapio')
+    .map((l) => ({ title: l.texto, url: l.link }));
 
 const MOBILE_BREAKPOINT = 1024;
 
-const Navbar = ({ logo }: { logo: OptimizedPicture }) => {
+const Navbar = ({
+  logo,
+  ...conteudo
+}: { logo: OptimizedPicture } & NavbarContent) => {
   const [open, setOpen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -109,9 +96,10 @@ const Navbar = ({ logo }: { logo: OptimizedPicture }) => {
           handleMobileMenu={handleMobileMenu}
           logo={logo}
           open={open}
+          conteudo={conteudo}
         />
       </div>
-      <MobileNavigationMenu open={open} />
+      <MobileNavigationMenu open={open} conteudo={conteudo} />
       <div className='h-15' />
     </section>
   );
@@ -121,7 +109,11 @@ const DesktopNavigationMenu = ({
   handleMobileMenu,
   logo,
   open,
-}: DesktopNavigationMenuProps & { logo: OptimizedPicture }) => {
+  conteudo,
+}: DesktopNavigationMenuProps & {
+  logo: OptimizedPicture;
+  conteudo: NavbarContent;
+}) => {
   return (
     <div className={`border-b ${!open && 'border-transparent'}`}>
       <div className='container flex h-15 items-center justify-between gap-8.5'>
@@ -141,13 +133,13 @@ const DesktopNavigationMenu = ({
         </a>
         <NavigationMenu viewport={false} className='hidden lg:flex'>
           <NavigationMenuList className='gap-3!'>
-            {DESKTOP_NAVIGATION.map((item, index) =>
+            {getNavigation(conteudo).map((item, index) =>
               renderDesktopMenuItem(item, index),
             )}
           </NavigationMenuList>
         </NavigationMenu>
         <div className='space-x-3 hidden lg:flex'>
-          {CTA_BUTTONS.map((button) => (
+          {getCtaButtons(conteudo).map((button) => (
             <Button
               key={button.title}
               size={'lg'}
@@ -185,7 +177,10 @@ const DesktopNavigationMenu = ({
   );
 };
 
-const MobileNavigationMenu = ({ open }: MobileNavigationMenuProps) => {
+const MobileNavigationMenu = ({
+  open,
+  conteudo,
+}: MobileNavigationMenuProps & { conteudo: NavbarContent }) => {
   return (
     <Sheet open={open}>
       <SheetContent
@@ -195,7 +190,7 @@ const MobileNavigationMenu = ({ open }: MobileNavigationMenuProps) => {
       >
         <div className='relative h-full animate-[fade-in_.35s_ease-in-out_forwards]'>
           <div className='absolute -m-px h-px w-px overflow-hidden border-0 mask-clip-border p-0 text-nowrap whitespace-nowrap'>
-            <SheetTitle className='text-primary'>Mobile Navigation</SheetTitle>
+            <SheetTitle className='text-primary'>Menu</SheetTitle>
           </div>
           <div className='h-[calc(100%-7.5rem)] overflow-y-auto'>
             <div className='container'>
@@ -204,7 +199,7 @@ const MobileNavigationMenu = ({ open }: MobileNavigationMenuProps) => {
                 className='w-full'
                 defaultValue={['nav-0']}
               >
-                {NAVIGATION_GROUPS.map((item, index) =>
+                {getNavigation(conteudo).map((item, index) =>
                   renderMobileMenuItem(item, index),
                 )}
               </Accordion>
@@ -213,7 +208,7 @@ const MobileNavigationMenu = ({ open }: MobileNavigationMenuProps) => {
           <div className='sticky bottom-0'>
             <div className='container'>
               <div className='flex flex-col-reverse gap-3 border-t py-4'>
-                {CTA_BUTTONS.map((button) => (
+                {getCtaButtons(conteudo).map((button) => (
                   <Button
                     key={button.title}
                     size={'lg'}

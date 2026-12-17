@@ -1,0 +1,37 @@
+---
+import getZapLink from '@/utils/get-zap-link';
+import { getEmpresa, getInicio } from '@/utils/conteudo';
+import { getIcone } from '@/utils/icones';
+
+const [empresa, comodidades] = await Promise.all([getEmpresa(), getInicio('comodidades')]);
+const cards = (comodidades.itens ?? []).map((item) => ({
+  ...item,
+  Icone: getIcone(item.icone),
+  link: getZapLink(`${empresa.mensagemPadraoWhatsapp} ${item.mensagemWhatsapp ?? ''}`.trim()),
+}));
+---
+
+<section class='relative overflow-hidden rounded-3xl bg-background py-12 md:py-24 text-foreground'>
+  <div class='relative z-10 container flex flex-col items-center justify-center'>
+    <h2 class='mb-6 text-center font-bold text-4xl xl:text-5xl max-w-5xl'>Tudo Para Você se Sentir em Casa</h2>
+    <p class='mb-8 md:mb-14 max-w-2xl text-center text-lg font-normal text-muted-foreground md:text-xl'>
+      Do estacionamento gratuito ao Wi-Fi, do pet friendly ao delivery — comodidade completa para toda a família em
+      São Bento do Sapucaí.
+    </p>
+    <div class='mb-10 grid w-full grid-cols-1 gap-6 md:grid-cols-3 xl:grid-cols-6'>
+      {
+        cards.map(({ Icone, titulo, descricao, link }) => (
+          <div class='dark group flex flex-1 flex-col items-center rounded-2xl p-6 ring-1 ring-foreground/10 transition-all duration-200 bg-linear-to-br from-muted-card to-primary/10 hover:scale-105'>
+            <a href={link} target='_blank' rel='noopener noreferrer' class='flex flex-col items-center'>
+              <span class='mb-4 flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10'>
+                <Icone className='h-8 w-8 text-primary' />
+              </span>
+              <h3 class='mb-1 text-xl font-semibold text-center'>{titulo}</h3>
+              <p class='text-center text-base text-foreground/80'>{descricao}</p>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,8 +1,7 @@
 ---
-import {
-  BlogPostsSection,
+import BlogPostsSection, {
   type IPost,
-} from '@/components/blog/blog-posts-section';
+} from '@/components/blog/blog-posts-section.astro';
 import Layout from '@/layouts/layout.astro';
 import { getBasePath } from '@/utils/env';
 import serialize from 'serialize-javascript';
@@ -45,35 +44,7 @@ const posts = await Promise.all(
 );
 ---
 
-<Layout
-  title='Blog — Sabor com Arte | São Bento do Sapucaí e Serra da Mantiqueira'
-  description='Dicas de viagem para São Bento do Sapucaí, receitas de truta, roteiros na Serra da Mantiqueira e novidades do Restaurante Sabor com Arte.'
-  canonical={`${getBasePath()}/blog`}
-  openGraph={{
-    basic: {
-      title: 'Blog — Sabor com Arte | São Bento do Sapucaí',
-      type: 'website',
-      image: `${getBasePath()}/og-image.jpg`,
-      url: `${getBasePath()}/blog`,
-    },
-    optional: {
-      description:
-        'Dicas de viagem, gastronomia da serra e receitas de truta do Restaurante Sabor com Arte em São Bento do Sapucaí.',
-      siteName: 'Restaurante Sabor com Arte',
-      locale: 'pt_BR',
-    },
-    image: {
-      alt: 'Blog do Restaurante Sabor com Arte — São Bento do Sapucaí e Serra da Mantiqueira',
-    },
-  }}
-  twitter={{
-    card: 'summary_large_image',
-    title: 'Blog — Sabor com Arte | São Bento do Sapucaí',
-    description: 'Dicas de viagem e gastronomia da Serra da Mantiqueira.',
-    image: `${getBasePath()}/og-image.jpg`,
-    imageAlt: 'Blog do Restaurante Sabor com Arte',
-  }}
->
+<Layout pagina='blog'>
   <script
     is:inline
     type='application/ld+json'

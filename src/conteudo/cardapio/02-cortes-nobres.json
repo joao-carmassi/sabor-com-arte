@@ -1,0 +1,57 @@
+{
+  "titulo": "Cortes Nobres",
+  "ordem": 2,
+  "subtitulo": "Serve duas pessoas",
+  "itens": [
+    {
+      "nome": "Ancho Angus Acebolado da Casa",
+      "descricao": "Arroz, feijão, farofa, vinagrete e mandioca.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Ancho Angus Gratinado ao Molho de Tomate com Rúcula",
+      "descricao": "Arroz, farofa e mandioca.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Bombom de Alcatra Angus Acebolado Especial",
+      "descricao": "Arroz, feijão, farofa, vinagrete e mandioca.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Bombom de Alcatra Angus ao Creme de Espinafre",
+      "descricao": "Arroz, legumes e batata rústica.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Filé Mignon Acebolado",
+      "descricao": "Arroz, vinagrete, farofa e fritas.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Filé Mignon ao Molho Madeira com Champignon",
+      "descricao": "Arroz, legumes e purê de batata.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Filé Mignon à Parmegiana",
+      "descricao": "Arroz, farofa e fritas.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Filé Mignon com Gorgonzola ao Molho Branco",
+      "descricao": "Arroz, legumes e purê de batata.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Picanha Acebolada",
+      "descricao": "Arroz, vinagrete, batata sauté e farofa.",
+      "preco": "R$ 180,00"
+    },
+    {
+      "nome": "Feijoada do Chef",
+      "descricao": "Arroz, couve refogada, torresmo, farofa, vinagrete, mandioca, laranja e linguiça caseira.",
+      "preco": "R$ 160,00"
+    }
+  ]
+}

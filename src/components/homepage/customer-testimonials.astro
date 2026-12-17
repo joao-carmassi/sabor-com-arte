@@ -1,0 +1,44 @@
+---
+import { getInicio } from '@/utils/conteudo';
+import { cn } from '@/lib/utils';
+
+const lineClamps = ['line-clamp-3', 'line-clamp-5', 'line-clamp-2', 'line-clamp-4', 'line-clamp-3', 'line-clamp-5', 'line-clamp-2', 'line-clamp-4', 'line-clamp-3'];
+const list = ((await getInicio('depoimentos')).depoimentos ?? []).slice(0, 9);
+---
+
+<section class='py-12 md:py-24'>
+  <div class='container'>
+    <div class='flex flex-col items-center gap-6'>
+      <h2 class='text-center font-bold text-4xl xl:text-5xl max-w-5xl'>O Que Quem Provou Tem a Dizer</h2>
+      <p class='max-w-2xl text-center text-lg font-normal text-muted-foreground md:text-xl'>
+        Mais de 511 avaliações no Tripadvisor. Veja o que nossos clientes dizem.
+      </p>
+    </div>
+    <div class='relative mt-8 md:mt-14 w-full after:absolute after:inset-x-0 after:-bottom-2 after:h-96 after:bg-linear-to-t after:from-background'>
+      <div class='columns-1 gap-5 md:columns-2 lg:columns-3' style='column-gap: 20px'>
+        {
+          list.map((d, idx) => {
+            // Reorder for masonry flow: distribute across columns first
+            const displayIdx = (idx % 3) * 3 + Math.floor(idx / 3);
+            return (
+              <div class={cn('mb-5', displayIdx > 3 && displayIdx <= 5 && 'hidden md:block', displayIdx > 5 && 'hidden lg:block')}>
+                <div class='break-inside-avoid flex flex-col gap-4 rounded-xl bg-card p-5 text-sm text-card-foreground ring-1 ring-foreground/10'>
+                  <div class='flex gap-4 leading-5'>
+                    <img src={d.foto} alt={d.nome} class='size-10 rounded-full ring-1 ring-input' loading='lazy' />
+                    <div class='mb-2 text-sm'>
+                      <p class='font-semibold text-foreground'>{d.nome}</p>
+                      <p class='text-muted-foreground'>{d.origem}</p>
+                    </div>
+                  </div>
+                  <div class={cn('leading-7 text-foreground/60', lineClamps[idx])}>
+                    <q>{d.texto}</q>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

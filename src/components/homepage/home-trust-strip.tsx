@@ -1,31 +1,24 @@
-import { Calendar, Fish, Star, UtensilsCrossed } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem } from '../ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
+import { getIcone } from '@/utils/icones';
 
-const ITEMS = [
-  {
-    icon: <Star className='size-5' />,
-    title: '4,5/5 no Tripadvisor',
-    description: '+511 avaliações',
-  },
-  {
-    icon: <UtensilsCrossed className='size-5' />,
-    title: '35+ Pratos à la carte',
-    description: 'Buffet livre aos fins de semana',
-  },
-  {
-    icon: <Fish className='size-5' />,
-    title: '+7 Receitas de Truta',
-    description: 'A famosa Truta Flambada',
-  },
-  {
-    icon: <Calendar className='size-5' />,
-    title: 'Aberto todos os dias',
-    description: '11h às 23h (sex., sáb. e dom.)',
-  },
-];
+// Items come from src/conteudo/inicio/destaques.json.
+interface Item {
+  icone: string;
+  titulo?: string;
+  descricao?: string;
+}
 
-const HomeTrustStrip = () => {
+const HomeTrustStrip = ({ itens }: { itens: Item[] }) => {
+  const ITEMS = itens.map((item) => {
+    const Icone = getIcone(item.icone);
+    return {
+      icon: <Icone className='size-5' />,
+      title: item.titulo,
+      description: item.descricao,
+    };
+  });
+
   return (
     <section className='border-y py-6 dark bg-card text-card-foreground'>
       <div className='container'>

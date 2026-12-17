@@ -1,0 +1,51 @@
+{
+  "titulo": "Drinks e Coquetéis",
+  "ordem": 16,
+  "itens": [
+    {
+      "nome": "Margarita",
+      "descricao": "Tequila, limão e licor de laranja.",
+      "preco": "R$ 28,00"
+    },
+    {
+      "nome": "Negroni",
+      "descricao": "Rum, gin, limão e vermute rosso.",
+      "preco": "R$ 28,00"
+    },
+    {
+      "nome": "Mojito",
+      "descricao": "Rum, hortelã, limão e água gaseificada.",
+      "preco": "R$ 28,00"
+    },
+    {
+      "nome": "Piña Colada",
+      "descricao": "Abacaxi, leite de coco, rum, suco de limão e leite condensado.",
+      "preco": "R$ 30,00"
+    },
+    {
+      "nome": "Aperol",
+      "descricao": "Aperol, rum e gaseificado de limão.",
+      "preco": "R$ 30,00"
+    },
+    {
+      "nome": "Gin Frutas Tropicais",
+      "descricao": "Gin, frutas e energético Red Bull.",
+      "preco": "R$ 32,00"
+    },
+    {
+      "nome": "Drink dos Deuses",
+      "descricao": "Vodka, suco de limão, morango, groselha e leite condensado.",
+      "preco": "R$ 32,00"
+    },
+    {
+      "nome": "Lagoa Azul",
+      "descricao": "Curaçau blue, suco de limão, vodka e gaseificado de limão.",
+      "preco": "R$ 30,00"
+    },
+    {
+      "nome": "Caipifruta (sem álcool)",
+      "descricao": "Gaseificado de limão, frutas vermelhas e picolé de fruta.",
+      "preco": "R$ 30,00"
+    }
+  ]
+}

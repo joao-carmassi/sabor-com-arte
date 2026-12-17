@@ -1,0 +1,36 @@
+{
+  "titulo": "Porções Especiais",
+  "ordem": 4,
+  "itens": [
+    {
+      "nome": "Picanha na Panela de Ferro",
+      "descricao": "Fritas, farofa, cebola e pão de alho.",
+      "preco": "R$ 160,00"
+    },
+    {
+      "nome": "Contra Filé",
+      "descricao": "Fritas, farofa, cebola e pão de alho.",
+      "preco": "R$ 130,00"
+    },
+    {
+      "nome": "Pernil Acebolado",
+      "descricao": "Fritas, farofa, cebola e pão de alho.",
+      "preco": "R$ 130,00"
+    },
+    {
+      "nome": "Linguiça Caipira",
+      "descricao": "Fritas, farofa, cebola e pão de alho.",
+      "preco": "R$ 130,00"
+    },
+    {
+      "nome": "Linguiça Calabresa",
+      "descricao": "Fritas, farofa, cebola e pão de alho.",
+      "preco": "R$ 100,00"
+    },
+    {
+      "nome": "Peito de Frango Acebolado com Calabresa",
+      "descricao": "Fritas, farofa, cebola e pão de alho.",
+      "preco": "R$ 100,00"
+    }
+  ]
+}
