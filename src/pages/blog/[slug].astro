@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogPost from '@/layouts/blog-post.astro';
+
+export async function getStaticPaths() {
+  const artigos = await getCollection('artigos', ({ data }) => data.publicado || import.meta.env.DEV);
+  return artigos.map((artigo) => ({ params: { slug: artigo.id }, props: { artigo } }));
+}
+
+const { artigo } = Astro.props;
+const { Content } = await render(artigo);
+---
+
+<BlogPost artigo={artigo.data} endereco={artigo.id}>
+  <Content />
+</BlogPost>

@@ -3,6 +3,7 @@ import Layout from '@/layouts/layout.astro';
 import BlogpostLayout from '@/components/blogpost-layout.astro';
 import { getBasePath } from '@/utils/env';
 import serialize from 'serialize-javascript';
+import type { CollectionEntry } from 'astro:content';
 import type {
   WithContext,
   BlogPosting,
@@ -10,25 +11,25 @@ import type {
   FAQPage,
 } from 'schema-dts';
 
-export interface BlogPostFrontmatter {
-  title: string;
-  description: string;
-  label: string;
-  publishDate: string;
-  /** Slug-based canonical path, e.g. "/blog/onde-comer-em-sao-bento" */
-  slug: string;
-  keywords?: string[];
-  ogImage?: string;
-  robots?: string;
-  /** Optional FAQ items for FAQPage schema */
-  faq?: Array<{ question: string; answer: string }>;
+interface Props {
+  /** data of an entry in the 'artigos' collection */
+  artigo: CollectionEntry<'artigos'>['data'];
+  /** file name of the entry, used as the URL: /blog/<endereco> */
+  endereco: string;
 }
 
-const { frontmatter } = Astro.props as { frontmatter: BlogPostFrontmatter };
+const { artigo, endereco } = Astro.props;
+const frontmatter = {
+  title: artigo.titulo,
+  description: artigo.descricao,
+  publishDate: artigo.dataDePublicacao,
+  keywords: artigo.palavrasChave,
+  robots: artigo.robots,
+};
 
 const basePath = getBasePath();
-const canonicalUrl = `${basePath}${frontmatter.slug}`;
-const ogImage = frontmatter.ogImage ?? `${basePath}/og-image.jpg`;
+const canonicalUrl = `${basePath}/blog/${endereco}`;
+const ogImage = artigo.imagemDeCompartilhamento ?? `${basePath}/og-image.jpg`;
 
 const blogPostingSchema: WithContext<BlogPosting> = {
   '@context': 'https://schema.org',
@@ -81,16 +82,16 @@ const breadcrumbSchema: WithContext<BreadcrumbList> = {
 };
 
 const faqSchema: WithContext<FAQPage> | null =
-  frontmatter.faq && frontmatter.faq.length > 0
+  artigo.perguntas.length > 0
     ? {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: frontmatter.faq.map((item) => ({
+        mainEntity: artigo.perguntas.map((item) => ({
           '@type': 'Question',
-          name: item.question,
+          name: item.pergunta,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: item.answer,
+            text: item.resposta,
           },
         })),
       }
@@ -126,7 +127,7 @@ const faqSchema: WithContext<FAQPage> | null =
   }}
   extend={{
     meta: [
-      ...(frontmatter.keywords
+      ...(frontmatter.keywords.length
         ? [{ name: 'keywords', content: frontmatter.keywords.join(', ') }]
         : []),
       ...(frontmatter.robots

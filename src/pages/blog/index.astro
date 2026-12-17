@@ -1,7 +1,6 @@
 ---
-import BlogPostsSection, {
-  type IPost,
-} from '@/components/blog/blog-posts-section.astro';
+import BlogPostsSection from '@/components/blog/blog-posts-section.astro';
+import { getCollection } from 'astro:content';
 import Layout from '@/layouts/layout.astro';
 import { getBasePath } from '@/utils/env';
 import serialize from 'serialize-javascript';
@@ -35,13 +34,9 @@ const breadcrumbSchema: WithContext<BreadcrumbList> = {
   ],
 };
 
-const posts = await Promise.all(
-  Object.values(
-    import.meta.glob<{ url: string; frontmatter: IPost }>('./*.mdx', {
-      eager: true,
-    }),
-  ),
-);
+const posts = (
+  await getCollection('artigos', ({ data }) => data.publicado || import.meta.env.DEV)
+).sort((a, b) => b.data.dataDePublicacao.localeCompare(a.data.dataDePublicacao));
 ---
 
 <Layout pagina='blog'>
@@ -59,15 +54,12 @@ const posts = await Promise.all(
   />
   <main class='min-h-svh'>
     <BlogPostsSection
-      posts={posts.map((post) => {
-        const { frontmatter } = post;
-        return {
-          label: frontmatter.label,
-          title: frontmatter.title,
-          description: frontmatter.description,
-          url: post.url,
-        };
-      })}
+      posts={posts.map((post) => ({
+        label: post.data.categoria,
+        title: post.data.titulo,
+        description: post.data.descricao,
+        url: `/blog/${post.id}`,
+      }))}
     />
   </main>
 </Layout>

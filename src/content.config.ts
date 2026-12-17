@@ -141,6 +141,32 @@ const blog = defineCollection({
   }),
 });
 
+/** Artigos do blog, um arquivo .mdx por artigo: src/conteudo/blog/artigos/<endereco-do-artigo>.mdx
+ *  O nome do arquivo vira o endereço: farofa-de-pinhao.mdx -> /blog/farofa-de-pinhao */
+const artigos = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/conteudo/blog/artigos' }),
+  schema: z.object({
+    /** título do artigo, aparece na página, na lista do blog e no Google */
+    titulo: texto('titulo'),
+    /** resumo do artigo para a lista do blog e o Google (até ~155 caracteres) */
+    descricao: texto('descricao'),
+    /** etiqueta mostrada acima do título na lista, ex.: 'Gastronomia' */
+    categoria: texto('categoria'),
+    /** data de publicação no formato ano-mês-dia, ex.: '2026-06-08' */
+    dataDePublicacao: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Escreva a data assim: 2026-06-08'),
+    /** palavras-chave para o Google (opcional) */
+    palavrasChave: z.array(z.string()).default([]),
+    /** link de uma imagem para quando o artigo é compartilhado (opcional; usa a imagem padrão do site) */
+    imagemDeCompartilhamento: z.url('Cole o link completo da imagem.').optional(),
+    /** 'noindex' para esconder o artigo do Google (opcional) */
+    robots: z.string().optional(),
+    /** perguntas frequentes do artigo, usadas pelo Google (opcional) */
+    perguntas: z.array(z.object({ pergunta: texto('pergunta'), resposta: texto('resposta') })).default([]),
+    /** true = aparece no site; false = só aparece no preview do Stacki */
+    publicado: z.boolean().default(false),
+  }),
+});
+
 /** SEO de cada página fixa: src/conteudo/seo/<pagina>.json */
 const seo = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/conteudo/seo' }),
@@ -164,4 +190,4 @@ const seo = defineCollection({
   }),
 });
 
-export const collections = { empresa, menuERodape, inicio, blog, seo };
+export const collections = { artigos, empresa, menuERodape, inicio, blog, seo };

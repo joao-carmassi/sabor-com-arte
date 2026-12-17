@@ -68,10 +68,11 @@ Site content lives in `src/conteudo/` as JSON files with Portuguese names, valid
 | `geral/empresa.json` | Name, address, opening hours, map, rating and social links |
 | `geral/menu-e-rodape.json` | Navbar and footer links (`mostrarNoTopo: false` keeps a link in the footer only) and button labels |
 | `inicio/*.json` | Home page lists: highlights, amenities, events, FAQ and testimonials |
+| `blog/artigos/*.mdx` | Blog posts (title, summary, category, date, keywords, FAQ and text) |
 | `blog/vantagens.json` | Checklist in the box at the end of each blog post |
 | `seo/*.json` | Title, description and share texts of the home, Cardápio and Blog pages |
 
-Blog posts are the `.mdx` files in `src/pages/blog/`.
+Blog posts are the `artigos` collection: one `.mdx` file per post in `src/conteudo/blog/artigos/`. The file name is the URL (`farofa-de-pinhao.mdx` is served at `/blog/farofa-de-pinhao`), and a post shows on the live site only with `publicado: true`.
 
 To update the menu, replace `public/cardapio.pdf` with the new file, keeping the name. Keep it small (the current one is about 5 MB), since visitors download it.
 
