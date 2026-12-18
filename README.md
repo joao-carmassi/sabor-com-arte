@@ -8,7 +8,7 @@ Restaurant in São Bento do Sapucaí, SP, known for flambéed trout, weekend buf
 
 ## Features
 
-- Browse the full menu, embedded as a PDF on the Cardápio page (`public/cardapio.pdf`)
+- Browse the full menu, rendered from a PDF with PDF.js on the Cardápio page (`public/cardapio.pdf`)
 - Order through WhatsApp with one-tap links from the navbar and the hero
 - Read the blog with local dining guides and restaurant tips (MDX posts, linked from the footer)
 - Find the restaurant on an embedded Google Maps map, plus a FAQ section
@@ -54,7 +54,7 @@ npm run preview
 | Variable | Purpose |
 | :--- | :--- |
 | `PUBLIC_BASE_PATH` | Public site URL, used for canonical links, sitemap and structured data |
-| `PUBLIC_CARDAPIO_PDF_URL` | URL of the menu PDF embedded on the Cardápio page (`/cardapio.pdf`) |
+| `PUBLIC_CARDAPIO_PDF_URL` | URL of the menu PDF shown on the Cardápio page (`/cardapio.pdf`) |
 | `PUBLIC_ZAP_NUMBER` | WhatsApp number used by the order links (country code and area code, digits only) |
 | `PUBLIC_PHONE_NUMBER` | Phone number shown on the site, with country code (`+55...`) |
 | `PUBLIC_EMAIL` | Contact e-mail shown on the site (optional) |

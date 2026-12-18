@@ -101,10 +101,75 @@ const breadcrumbSchema: WithContext<BreadcrumbList> = {
     set:html={serialize(breadcrumbSchema)}
     slot='head'
   />
-  <main>
-    <iframe
-      src={getCardapioPdfUrl()}
-      class='w-full min-h-svh'
-      title='Cardápio do Restaurante Sabor com Arte'></iframe>
+  <main class='mx-auto flex w-full max-w-4xl flex-col items-center gap-4 p-2 sm:p-4'>
+    <h1 class='sr-only'>Cardápio do Restaurante Sabor com Arte</h1>
+    <p id='cardapio-status' role='status' class='text-sm text-muted-foreground empty:hidden'></p>
+    <div id='cardapio-paginas' data-pdf={getCardapioPdfUrl()} class='flex w-full flex-col gap-4'></div>
   </main>
 </Layout>
+
+<script>
+  // Desenha o PDF em canvas: o Safari do iPhone só mostra a 1ª página de um PDF em iframe.
+  // A versão legacy funciona em iPhones mais antigos.
+  import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs';
+  import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+
+  GlobalWorkerOptions.workerSrc = workerUrl;
+
+  // Limita a memória usada pelos canvas no iPhone.
+  const LARGURA_MAXIMA = 1600;
+
+  const container = document.querySelector<HTMLElement>('#cardapio-paginas')!;
+  const status = document.querySelector<HTMLElement>('#cardapio-status')!;
+
+  const mostrarErro = (erro: unknown) => {
+    console.error(erro);
+    const link = document.createElement('a');
+    link.href = container.dataset.pdf!;
+    link.className = 'underline';
+    link.textContent = 'Abrir o PDF';
+    status.replaceChildren('Não foi possível mostrar o cardápio aqui. ', link);
+  };
+
+  const carregar = async () => {
+    status.textContent = 'Carregando cardápio…';
+    const pdf = await getDocument({ url: container.dataset.pdf! }).promise;
+
+    const desenhar = async (canvas: HTMLCanvasElement, numero: number) => {
+      const pagina = await pdf.getPage(numero);
+      const largura = Math.min(LARGURA_MAXIMA, canvas.clientWidth * Math.max(2, window.devicePixelRatio));
+      const viewport = pagina.getViewport({ scale: largura / pagina.getViewport({ scale: 1 }).width });
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.aspectRatio = `${canvas.width} / ${canvas.height}`;
+      await pagina.render({ canvas, viewport }).promise;
+    };
+
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        for (const { isIntersecting, target } of entradas) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          const canvas = target as HTMLCanvasElement;
+          desenhar(canvas, Number(canvas.dataset.pagina)).catch(mostrarErro);
+        }
+      },
+      { rootMargin: '1000px 0px' },
+    );
+
+    const { width, height } = (await pdf.getPage(1)).getViewport({ scale: 1 });
+    for (let numero = 1; numero <= pdf.numPages; numero++) {
+      const canvas = document.createElement('canvas');
+      canvas.dataset.pagina = String(numero);
+      canvas.className = 'w-full bg-muted';
+      canvas.style.aspectRatio = `${width} / ${height}`;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `Cardápio, página ${numero} de ${pdf.numPages}`);
+      container.append(canvas);
+      observer.observe(canvas);
+    }
+    status.textContent = '';
+  };
+
+  carregar().catch(mostrarErro);
+</script>
