@@ -3,14 +3,12 @@ import { getPUBLIC_EMAIL, getPhoneNumber } from '@/utils/env';
 import getZapLink from '@/utils/get-zap-link';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { parsePhoneNumber } from 'libphonenumber-js';
-import { formatarEndereco, getEmpresa } from '@/utils/conteudo';
+import { formatarEndereco, formatarHorarios, getEmpresa } from '@/utils/conteudo';
 
 const empresa = await getEmpresa();
 const phone = getPhoneNumber();
 const email = getPUBLIC_EMAIL();
-const horarios = empresa.horarios
-  .map((h) => `${h.dias}: ${h.abre.replace(':00', 'h')}–${h.fecha.replace(':00', 'h')}`)
-  .join(' · ');
+const horarios = formatarHorarios(empresa.horarios);
 const card = 'rounded-xl bg-muted/50 p-8 inset-shadow-sm';
 ---
 

@@ -2,7 +2,7 @@
   "perguntas": [
     {
       "pergunta": "Qual o horário de funcionamento do restaurante?",
-      "resposta": "De segunda a quinta, das 11h às 17h. Sexta, sábado e domingo, das 11h às 23h. Feriados seguem o horário do fim de semana."
+      "resposta": "{horarios}. Feriados seguem o horário do fim de semana."
     },
     {
       "pergunta": "Quando é o buffet livre?",

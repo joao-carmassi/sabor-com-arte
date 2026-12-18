@@ -101,7 +101,7 @@ const inicio = defineCollection({
           icone: z.string(),
           /** título do card (destaques e comodidades) */
           titulo: z.string().optional(),
-          /** texto menor do card */
+          /** texto menor do card; nos destaques, {horarios} vira o horário de empresa.json */
           descricao: z.string().optional(),
           /** texto da linha (eventos) */
           texto: z.string().optional(),
@@ -110,7 +110,7 @@ const inicio = defineCollection({
         }),
       )
       .optional(),
-    /** perguntas frequentes */
+    /** perguntas frequentes; na resposta, {horarios} vira o horário de empresa.json */
     perguntas: z
       .array(z.object({ pergunta: texto('pergunta'), resposta: texto('resposta') }))
       .optional(),

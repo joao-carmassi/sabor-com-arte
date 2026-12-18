@@ -18,7 +18,7 @@
     {
       "icone": "calendario",
       "titulo": "Aberto todos os dias",
-      "descricao": "11h às 23h (sex., sáb. e dom.)"
+      "descricao": "{horarios}"
     }
   ]
 }

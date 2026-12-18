@@ -18,3 +18,6 @@ export const getSeo = (pagina: string) => required('seo', pagina);
 
 export const formatarEndereco = (e: CollectionEntry<'empresa'>['data']['endereco']) =>
   `${e.rua} — ${e.bairro}, ${e.cidade}, ${e.estado}`;
+
+export const formatarHorarios = (horarios: CollectionEntry<'empresa'>['data']['horarios']) =>
+  horarios.map((h) => `${h.dias}: ${h.abre.replace(':00', 'h')}–${h.fecha.replace(':00', 'h')}`).join(' · ');

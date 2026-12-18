@@ -11,7 +11,7 @@ import HomeHero from '@/components/homepage/home-hero';
 import Layout from '@/layouts/layout.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { getBasePath, getPhoneNumber } from '@/utils/env';
-import { getEmpresa, getInicio } from '@/utils/conteudo';
+import { formatarHorarios, getEmpresa, getInicio } from '@/utils/conteudo';
 import getZapLink from '@/utils/get-zap-link';
 import serialize from 'serialize-javascript';
 import img1 from '@/assets/comida/17.jpg';
@@ -27,7 +27,10 @@ const [empresa, destaques, faq] = await Promise.all([
   getInicio('destaques'),
   getInicio('perguntas-frequentes'),
 ]);
-const perguntas = faq.perguntas ?? [];
+// {horarios} nos textos vira o horário de empresa.json.
+const horarios = formatarHorarios(empresa.horarios);
+const itens = (destaques.itens ?? []).map((i) => ({ ...i, descricao: i.descricao?.replaceAll('{horarios}', horarios) }));
+const perguntas = (faq.perguntas ?? []).map((p) => ({ ...p, resposta: p.resposta.replaceAll('{horarios}', horarios) }));
 
 const restaurantSchema: WithContext<Restaurant> = {
   '@context': 'https://schema.org',
@@ -126,7 +129,7 @@ const fotoDoRestaurante = 'Prato servido no Restaurante Sabor com Arte';
         </a>
       </div>
     </HomeHero>
-    <HomeTrustStrip itens={destaques.itens ?? []} client:load />
+    <HomeTrustStrip itens={itens} client:load />
     <HomeAbout />
     <TroutSpecialties />
     <MenuCategories />

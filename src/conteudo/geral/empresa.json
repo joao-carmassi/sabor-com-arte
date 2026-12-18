@@ -15,8 +15,9 @@
   "longitude": -45.68203,
   "horarios": [
     {
-      "dias": "Seg. a qui.",
+      "dias": "Dom. a qui.",
       "diasEmIngles": [
+        "Sunday",
         "Monday",
         "Tuesday",
         "Wednesday",
@@ -26,11 +27,10 @@
       "fecha": "17:00"
     },
     {
-      "dias": "Sex., sáb. e dom.",
+      "dias": "Sex. e sáb.",
       "diasEmIngles": [
         "Friday",
-        "Saturday",
-        "Sunday"
+        "Saturday"
       ],
       "abre": "11:00",
       "fecha": "23:00"
